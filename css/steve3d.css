@@ -1,0 +1,1227 @@
+/* ─── Hero 2-Column 3D Stage & Layout ───────────────────────────── */
+.hero__layout {
+  position: relative;
+  z-index: 2;
+  padding: 120px var(--s4) 0;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) auto;
+  gap: var(--s6);
+  align-items: center;
+}
+
+.hero__content {
+  min-width: 0;
+}
+
+.hero__mc-stage {
+  position: relative;
+  width: 290px;
+  height: 340px;
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hide 3D Minecraft stage in non-Minecraft themes */
+body[data-theme="terminal"] .hero__mc-stage,
+body[data-theme="space"]    .hero__mc-stage,
+body[data-theme="synth"]    .hero__mc-stage,
+body[data-theme="apple"]    .hero__mc-stage { display: none; }
+
+/* In Terminal / alt themes, let hero content center nicely */
+body[data-theme] .hero__layout {
+  grid-template-columns: 1fr;
+  max-width: 820px;
+}
+
+/* Reposition Creeper cleanly on the ground at right edge so it clears navbar, sun, and Steve */
+body:not([data-theme]) #mc-creeper,
+body[data-theme="minecraft"] #mc-creeper {
+  right: 2.5%;
+  top: auto;
+  bottom: 126px;
+  width: clamp(64px, 7.5vw, 100px);
+  z-index: 3;
+}
+
+/* ─── Minecraft Header / Hotbar Styling & Effects ───────────────── */
+body:not([data-theme]) #xp-bar,
+body[data-theme="minecraft"] #xp-bar {
+  height: 15px;
+}
+body:not([data-theme]) #xp-level,
+body[data-theme="minecraft"] #xp-level {
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  line-height: 11px;
+  color: #fff;
+  text-shadow: 1px 1px #000, 0 0 6px rgba(126, 245, 66, 0.8);
+  pointer-events: none;
+}
+
+body:not([data-theme]) .nav,
+body[data-theme="minecraft"] .nav {
+  top: 15px;
+  background: linear-gradient(180deg, rgba(28, 30, 40, 0.96), rgba(14, 15, 22, 0.96));
+  border-top: 2px solid #5e6478;
+  border-bottom: 3px solid #000;
+  box-shadow:
+    0 3px 0 rgba(126, 245, 66, 0.32),
+    0 10px 28px rgba(0, 0, 0, 0.65);
+}
+body:not([data-theme]) .nav.scrolled,
+body[data-theme="minecraft"] .nav.scrolled {
+  background: linear-gradient(180deg, rgba(22, 24, 34, 0.98), rgba(10, 11, 18, 0.98));
+  border-bottom-color: #000;
+  box-shadow:
+    0 3px 0 rgba(255, 225, 77, 0.45),
+    0 12px 32px rgba(0, 0, 0, 0.78);
+}
+
+body:not([data-theme]) .nav__logo,
+body[data-theme="minecraft"] .nav__logo {
+  color: #7ef542;
+  text-shadow: 2px 2px #000;
+  transition: transform 0.15s ease, text-shadow 0.15s ease;
+}
+body:not([data-theme]) .nav__logo span,
+body[data-theme="minecraft"] .nav__logo span {
+  color: #ffe14d;
+}
+body:not([data-theme]) .nav__logo:hover,
+body[data-theme="minecraft"] .nav__logo:hover {
+  transform: translateY(-1px);
+  text-shadow: 2px 2px #000, 0 0 12px rgba(126, 245, 66, 0.65);
+}
+
+body:not([data-theme]) .nav__link,
+body[data-theme="minecraft"] .nav__link {
+  color: #f3f6fc;
+  text-shadow: 2px 2px #000;
+  border: 2px solid transparent;
+  border-radius: 0;
+  padding: 7px 10px;
+  transition:
+    color 0.14s ease,
+    background 0.14s ease,
+    border-color 0.14s ease,
+    transform 0.14s ease,
+    box-shadow 0.14s ease;
+}
+body:not([data-theme]) .nav__link::after,
+body[data-theme="minecraft"] .nav__link::after {
+  display: none;
+}
+body:not([data-theme]) .nav__link:hover,
+body[data-theme="minecraft"] .nav__link:hover {
+  color: #ffe14d;
+  background: rgba(126, 245, 66, 0.14);
+  border-color: #7ef542;
+  box-shadow: inset 0 0 10px rgba(126, 245, 66, 0.22), 0 2px 0 #000;
+  transform: translateY(-2px);
+}
+body:not([data-theme]) .nav__link.active,
+body[data-theme="minecraft"] .nav__link.active {
+  color: #7ef542;
+  background: rgba(255, 225, 77, 0.12);
+  border-color: #ffe14d;
+  box-shadow: inset 0 0 10px rgba(255, 225, 77, 0.2), 0 2px 0 #000;
+}
+
+/* Minecraft toolbar icon buttons (#mc-night, #mc-sound) */
+body:not([data-theme]) #mc-night,
+body:not([data-theme]) #mc-sound,
+body[data-theme="minecraft"] #mc-night,
+body[data-theme="minecraft"] #mc-sound {
+  background: #363945 !important;
+  border: 2px solid !important;
+  border-color: #7d8396 #1b1d24 #1b1d24 #7d8396 !important;
+  box-shadow: 0 2px 0 #000;
+  color: #fff !important;
+  padding: 4px 8px !important;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+body:not([data-theme]) #mc-night:hover,
+body:not([data-theme]) #mc-sound:hover,
+body[data-theme="minecraft"] #mc-night:hover,
+body[data-theme="minecraft"] #mc-sound:hover {
+  border-color: #ffe14d #7a6a1a #7a6a1a #ffe14d !important;
+  transform: translateY(-2px);
+}
+body:not([data-theme]) .nav__cta,
+body[data-theme="minecraft"] .nav__cta {
+  background: #5a9a2a;
+  border-color: #8dcc4a #2d5a12 #2d5a12 #8dcc4a;
+  box-shadow: 0 2px 0 #000;
+  text-shadow: 1px 1px #1a3a08;
+}
+body:not([data-theme]) .nav__cta:hover,
+body[data-theme="minecraft"] .nav__cta:hover {
+  background: #6aaa34;
+  box-shadow: 0 4px 0 #000, 0 0 14px rgba(126, 245, 66, 0.45);
+}
+
+body:not([data-theme]) .hero__scroll,
+body[data-theme="minecraft"] .hero__scroll {
+  color: #ffe14d;
+  text-shadow: 1px 1px #000;
+  background: rgba(0, 0, 0, 0.65);
+  padding: 6px 10px;
+  border: 2px solid #000;
+  bottom: 18px;
+}
+
+/* ─── 3D Minecraft Steve Character ──────────────────────────────── */
+.mc-steve-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+  border: none;
+  padding: 8px 24px 16px;
+  cursor: pointer;
+  z-index: 3;
+  --steve-rx: 0deg;
+  --steve-ry: 0deg;
+  outline: none;
+}
+
+.mc-steve-wrap:focus-visible {
+  outline: 2px dashed #ffe14d;
+  outline-offset: 6px;
+}
+
+/* Floating Minecraft Nametag above head (outside 3D context so never occluded) */
+.mc-steve__tag {
+  position: relative;
+  z-index: 20;
+  font-family: var(--px);
+  font-size: 11px;
+  color: #ffe14d;
+  background: rgba(12, 14, 20, 0.92);
+  padding: 6px 14px;
+  margin-bottom: 16px;
+  letter-spacing: 0.06em;
+  text-shadow: 2px 2px #000;
+  border: 2px solid #7ef542;
+  box-shadow: 0 3px 0 #000, 0 0 14px rgba(126, 245, 66, 0.35);
+  pointer-events: none;
+  transition: transform 0.25s var(--ease-spring), border-color 0.2s, box-shadow 0.2s;
+}
+.mc-steve-wrap:hover .mc-steve__tag {
+  border-color: #ffe14d;
+  box-shadow: 0 4px 0 #000, 0 0 18px rgba(255, 225, 77, 0.5);
+  transform: translateY(-4px) scale(1.06);
+}
+
+/* Separate bob wrapper: grows downward from top center so it never overlaps nametag */
+.mc-steve-bob {
+  perspective: 750px;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  animation: steve-idle 3.6s ease-in-out infinite;
+  transition: transform 0.35s var(--ease-spring);
+}
+
+.mc-steve-wrap.is-jumping .mc-steve-bob {
+  animation: steve-jump 0.65s cubic-bezier(.22, 1.35, .36, 1) forwards;
+}
+
+@keyframes steve-idle {
+  0%, 100% { transform: translateY(0) scale(1.36); }
+  50%      { transform: translateY(-8px) scale(1.36); }
+}
+
+@keyframes steve-jump {
+  0%   { transform: translateY(0) scale(1.36); }
+  40%  { transform: translateY(-30px) scale(1.4); }
+  100% { transform: translateY(0) scale(1.36); }
+}
+
+/* Steve 3D rig — rotates smoothly & tracks mouse via CSS custom props */
+.mc-steve {
+  position: relative;
+  width: 64px;
+  height: 128px;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(-6deg + var(--steve-rx))) rotateY(var(--steve-ry));
+  transition: transform 0.16s ease-out;
+  animation: steve-rotate 10s ease-in-out infinite;
+}
+
+.mc-steve-wrap:hover .mc-steve {
+  animation-play-state: paused;
+}
+
+.mc-steve-wrap.is-jumping .mc-steve {
+  animation: steve-spin-jump 0.65s ease-in-out;
+}
+
+@keyframes steve-rotate {
+  0%, 100% { transform: rotateX(calc(-6deg + var(--steve-rx))) rotateY(calc(-24deg + var(--steve-ry))); }
+  50%      { transform: rotateX(calc(-3deg + var(--steve-rx))) rotateY(calc(24deg + var(--steve-ry))); }
+}
+
+@keyframes steve-spin-jump {
+  0%   { transform: rotateX(-6deg) rotateY(0deg); }
+  100% { transform: rotateX(-6deg) rotateY(360deg); }
+}
+
+/* Shared face styles */
+.mc-steve__face {
+  position: absolute;
+  backface-visibility: visible;
+  image-rendering: pixelated;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+/* ── HEAD (8×8×8 → 32×32×32px) ── */
+.mc-steve__head {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  transform: translateX(-50%);
+  transform-style: preserve-3d;
+  animation: steve-head-bob 3s ease-in-out infinite;
+}
+
+@keyframes steve-head-bob {
+  0%, 100% { transform: translateX(-50%) rotateX(0deg); }
+  50%      { transform: translateX(-50%) rotateX(-7deg); }
+}
+
+.mc-steve__head .mc-steve__face {
+  width: 32px;
+  height: 32px;
+}
+
+/* Head front — classic Steve face (hair fringe, eyes, nose, beard/mouth) */
+.mc-steve__head .mc-steve__face--front {
+  transform: translateZ(16px);
+  background:
+    /* Hair fringe */
+    linear-gradient(#3d2208, #3d2208) no-repeat 0 0 / 32px 6px,
+    linear-gradient(#3d2208, #3d2208) no-repeat 0 6px / 4px 4px,
+    linear-gradient(#3d2208, #3d2208) no-repeat 28px 6px / 4px 4px,
+    /* Eye whites */
+    linear-gradient(#fff, #fff) no-repeat 4px 12px / 4px 4px,
+    linear-gradient(#fff, #fff) no-repeat 24px 12px / 4px 4px,
+    /* Pupils (classic Steve indigo/blue) */
+    linear-gradient(#45368a, #45368a) no-repeat 8px 12px / 4px 4px,
+    linear-gradient(#45368a, #45368a) no-repeat 20px 12px / 4px 4px,
+    /* Nose */
+    linear-gradient(#a66d50, #a66d50) no-repeat 12px 16px / 8px 4px,
+    /* Beard / smile */
+    linear-gradient(#5c341f, #5c341f) no-repeat 8px 20px / 4px 8px,
+    linear-gradient(#5c341f, #5c341f) no-repeat 20px 20px / 4px 8px,
+    linear-gradient(#5c341f, #5c341f) no-repeat 12px 24px / 8px 4px,
+    linear-gradient(#8a4c3b, #8a4c3b) no-repeat 12px 20px / 8px 4px,
+    /* Skin base */
+    linear-gradient(#c89272, #ba8060);
+}
+.mc-steve__head .mc-steve__face--back {
+  transform: rotateY(180deg) translateZ(16px);
+  background: linear-gradient(#3d2208 65%, #2e1704 100%);
+}
+.mc-steve__head .mc-steve__face--left {
+  width: 32px;
+  transform: rotateY(-90deg) translateZ(16px);
+  background:
+    linear-gradient(#3d2208, #3d2208) no-repeat 0 0 / 32px 10px,
+    linear-gradient(#3d2208, #3d2208) no-repeat 18px 10px / 14px 8px,
+    linear-gradient(#c89272, #ba8060);
+}
+.mc-steve__head .mc-steve__face--right {
+  width: 32px;
+  transform: rotateY(90deg) translateZ(16px);
+  background:
+    linear-gradient(#3d2208, #3d2208) no-repeat 0 0 / 32px 10px,
+    linear-gradient(#3d2208, #3d2208) no-repeat 0 10px / 14px 8px,
+    linear-gradient(#c89272, #ba8060);
+}
+.mc-steve__head .mc-steve__face--top {
+  height: 32px;
+  transform: rotateX(90deg) translateZ(16px);
+  background: #4a2a0a;
+}
+.mc-steve__head .mc-steve__face--bottom {
+  height: 32px;
+  transform: rotateX(-90deg) translateZ(16px);
+  background: #a66d50;
+}
+
+/* ── BODY (8×12×4 → 32×48×16px) ── */
+.mc-steve__body {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  width: 32px;
+  height: 48px;
+  transform: translateX(-50%);
+  transform-style: preserve-3d;
+}
+
+.mc-steve__body .mc-steve__face--front {
+  width: 32px;
+  height: 48px;
+  transform: translateZ(8px);
+  background:
+    /* Collar skin V-notch */
+    linear-gradient(#c89272, #c89272) no-repeat 8px 0 / 16px 4px,
+    linear-gradient(#c89272, #c89272) no-repeat 12px 4px / 8px 4px,
+    /* Cyan shirt + bottom shading */
+    linear-gradient(180deg, #3ab9d7 0%, #2ba2bf 85%, #238ea8 100%);
+}
+.mc-steve__body .mc-steve__face--back {
+  width: 32px;
+  height: 48px;
+  transform: rotateY(180deg) translateZ(8px);
+  background: #2790aa;
+}
+.mc-steve__body .mc-steve__face--left {
+  width: 16px;
+  height: 48px;
+  transform: rotateY(-90deg) translateZ(16px);
+  background: #2fa5c2;
+}
+.mc-steve__body .mc-steve__face--right {
+  width: 16px;
+  height: 48px;
+  transform: rotateY(90deg) translateZ(16px);
+  background: #2fa5c2;
+}
+.mc-steve__body .mc-steve__face--top {
+  width: 32px;
+  height: 16px;
+  transform: rotateX(90deg) translateZ(0);
+  background: #3ab9d7;
+}
+.mc-steve__body .mc-steve__face--bottom {
+  width: 32px;
+  height: 16px;
+  transform: rotateX(-90deg) translateZ(48px);
+  background: #2a4080;
+}
+
+/* ── ARMS (4×12×4 → 16×48×16px) ── */
+.mc-steve__arm {
+  position: absolute;
+  top: 32px;
+  width: 16px;
+  height: 48px;
+  transform-style: preserve-3d;
+  transform-origin: top center;
+}
+.mc-steve__arm--left {
+  left: calc(50% - 32px);
+  animation: steve-arm-left 2.2s ease-in-out infinite;
+}
+.mc-steve__arm--right {
+  left: calc(50% + 16px);
+  animation: steve-arm-right 2.2s ease-in-out infinite;
+}
+
+.mc-steve-wrap:hover .mc-steve__arm--right,
+.mc-steve-wrap.is-jumping .mc-steve__arm--right {
+  animation: steve-wave 0.45s ease-in-out infinite;
+}
+
+@keyframes steve-arm-left {
+  0%, 100% { transform: rotateX(18deg); }
+  50%      { transform: rotateX(-18deg); }
+}
+@keyframes steve-arm-right {
+  0%, 100% { transform: rotateX(-18deg); }
+  50%      { transform: rotateX(18deg); }
+}
+@keyframes steve-wave {
+  0%, 100% { transform: rotateX(-135deg) rotateZ(-14deg); }
+  50%      { transform: rotateX(-155deg) rotateZ(10deg); }
+}
+
+.mc-steve__arm .mc-steve__face--front {
+  width: 16px;
+  height: 48px;
+  transform: translateZ(8px);
+  background: linear-gradient(#3ab9d7 38%, #c89272 38%);
+}
+.mc-steve__arm .mc-steve__face--back {
+  width: 16px;
+  height: 48px;
+  transform: rotateY(180deg) translateZ(8px);
+  background: linear-gradient(#2790aa 38%, #b37858 38%);
+}
+.mc-steve__arm .mc-steve__face--left {
+  width: 16px;
+  height: 48px;
+  transform: rotateY(-90deg) translateZ(8px);
+  background: linear-gradient(#32acc9 38%, #c08666 38%);
+}
+.mc-steve__arm .mc-steve__face--right {
+  width: 16px;
+  height: 48px;
+  transform: rotateY(90deg) translateZ(8px);
+  background: linear-gradient(#32acc9 38%, #c08666 38%);
+}
+.mc-steve__arm .mc-steve__face--top {
+  width: 16px;
+  height: 16px;
+  transform: rotateX(90deg) translateZ(0);
+  background: #3ab9d7;
+}
+.mc-steve__arm .mc-steve__face--bottom {
+  width: 16px;
+  height: 16px;
+  transform: rotateX(-90deg) translateZ(48px);
+  background: #b37858;
+}
+
+/* ── LEGS (4×12×4 → 16×48×16px) ── */
+.mc-steve__leg {
+  position: absolute;
+  top: 80px;
+  width: 16px;
+  height: 48px;
+  transform-style: preserve-3d;
+  transform-origin: top center;
+}
+.mc-steve__leg--left {
+  left: calc(50% - 16px);
+  animation: steve-leg-left 2.2s ease-in-out infinite;
+}
+.mc-steve__leg--right {
+  left: 50%;
+  animation: steve-leg-right 2.2s ease-in-out infinite;
+}
+
+@keyframes steve-leg-left {
+  0%, 100% { transform: rotateX(-14deg); }
+  50%      { transform: rotateX(14deg); }
+}
+@keyframes steve-leg-right {
+  0%, 100% { transform: rotateX(14deg); }
+  50%      { transform: rotateX(-14deg); }
+}
+
+.mc-steve__leg .mc-steve__face--front {
+  width: 16px;
+  height: 48px;
+  transform: translateZ(8px);
+  background: linear-gradient(#2d4690 82%, #4a4a4a 82%);
+}
+.mc-steve__leg .mc-steve__face--back {
+  width: 16px;
+  height: 48px;
+  transform: rotateY(180deg) translateZ(8px);
+  background: linear-gradient(#1f336e 82%, #3a3a3a 82%);
+}
+.mc-steve__leg .mc-steve__face--left {
+  width: 16px;
+  height: 48px;
+  transform: rotateY(-90deg) translateZ(8px);
+  background: linear-gradient(#273d7e 82%, #424242 82%);
+}
+.mc-steve__leg .mc-steve__face--right {
+  width: 16px;
+  height: 48px;
+  transform: rotateY(90deg) translateZ(8px);
+  background: linear-gradient(#273d7e 82%, #424242 82%);
+}
+.mc-steve__leg .mc-steve__face--top {
+  width: 16px;
+  height: 16px;
+  transform: rotateX(90deg) translateZ(0);
+  background: #2d4690;
+}
+.mc-steve__leg .mc-steve__face--bottom {
+  width: 16px;
+  height: 16px;
+  transform: rotateX(-90deg) translateZ(48px);
+  background: #3d3d3d;
+}
+
+/* Ground shadow below Steve */
+.mc-steve-wrap::after {
+  content: "";
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78px;
+  height: 14px;
+  background: rgba(0, 0, 0, .48);
+  border-radius: 50%;
+  filter: blur(5px);
+  pointer-events: none;
+  animation: steve-shadow 3.6s ease-in-out infinite;
+}
+@keyframes steve-shadow {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: .48; }
+  50%      { transform: translateX(-50%) scale(.76); opacity: .25; }
+}
+
+/* ─── Floating 3D Voxel Blocks ──────────────────────────────────── */
+.mc-block-3d {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  perspective: 500px;
+  pointer-events: none;
+  z-index: 2;
+}
+.mc-block-3d--grass {
+  top: 24px;
+  left: 10px;
+  animation: block-float-a 5s ease-in-out infinite;
+}
+.mc-block-3d--diamond {
+  bottom: 24px;
+  right: 8px;
+  animation: block-float-b 6s ease-in-out infinite;
+}
+
+@keyframes block-float-a {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+@keyframes block-float-b {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(12px); }
+}
+
+.mc-block-3d__cube {
+  width: 36px;
+  height: 36px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: cube-spin 11s linear infinite;
+}
+.mc-block-3d--diamond .mc-block-3d__cube {
+  animation-duration: 14s;
+  animation-direction: reverse;
+}
+@keyframes cube-spin {
+  0%   { transform: rotateX(-22deg) rotateY(0deg); }
+  100% { transform: rotateX(-22deg) rotateY(360deg); }
+}
+
+.mc-block-3d__face {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  image-rendering: pixelated;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.mc-block-3d__face--front  { transform: translateZ(18px); }
+.mc-block-3d__face--back   { transform: rotateY(180deg) translateZ(18px); }
+.mc-block-3d__face--left   { transform: rotateY(-90deg) translateZ(18px); }
+.mc-block-3d__face--right  { transform: rotateY(90deg) translateZ(18px); }
+.mc-block-3d__face--top    { transform: rotateX(90deg) translateZ(18px); }
+.mc-block-3d__face--bottom { transform: rotateX(-90deg) translateZ(18px); }
+
+/* Grass block textures */
+.mc-block-3d--grass .mc-block-3d__face--front,
+.mc-block-3d--grass .mc-block-3d__face--back,
+.mc-block-3d--grass .mc-block-3d__face--left,
+.mc-block-3d--grass .mc-block-3d__face--right {
+  background:
+    linear-gradient(#5fa83a 0 9px, #4a8a2b 9px 11px, transparent 11px),
+    linear-gradient(#866043, #6d4b32);
+}
+.mc-block-3d--grass .mc-block-3d__face--top {
+  background:
+    radial-gradient(circle at 25% 25%, #6bb544 20%, transparent 21%),
+    radial-gradient(circle at 70% 65%, #4f942d 20%, transparent 21%),
+    #5fa83a;
+}
+.mc-block-3d--grass .mc-block-3d__face--bottom {
+  background: #6d4b32;
+}
+
+/* Diamond Ore textures */
+.mc-block-3d--diamond .mc-block-3d__face {
+  background:
+    linear-gradient(#33ebcb, #33ebcb) no-repeat 6px 8px / 6px 6px,
+    linear-gradient(#33ebcb, #33ebcb) no-repeat 20px 6px / 6px 4px,
+    linear-gradient(#33ebcb, #33ebcb) no-repeat 12px 20px / 8px 6px,
+    linear-gradient(#7ef5ff, #7ef5ff) no-repeat 24px 22px / 4px 4px,
+    linear-gradient(135deg, #7d7d7d, #666);
+}
+.mc-block-3d--diamond .mc-block-3d__face--top,
+.mc-block-3d--diamond .mc-block-3d__face--bottom {
+  background:
+    linear-gradient(#33ebcb, #33ebcb) no-repeat 10px 12px / 6px 6px,
+    linear-gradient(#33ebcb, #33ebcb) no-repeat 22px 22px / 6px 6px,
+    #707070;
+}
+
+/* ─── Project Preview Images & Preview Modal Shot ─────────────── */
+.proj-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  image-rendering: auto;
+  transition: transform 0.5s var(--ease-spring);
+}
+.proj-card:hover .proj-card__img {
+  transform: scale(1.06);
+}
+
+.preview-shot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #06080f;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.preview-shot img {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  object-fit: contain;
+  image-rendering: auto;
+  background: #06080f;
+}
+.preview-shot__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #0f1118;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font: 13px var(--f-mono);
+  color: var(--c-mute);
+}
+
+/* ─── Open-Source Contributions Section ─────────────────────────── */
+.opensource-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  margin-bottom: var(--s5);
+}
+.opensource-all-btn {
+  padding: 10px 18px !important;
+  font-size: 12px !important;
+}
+
+.opensource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: var(--s4);
+  perspective: 1200px;
+}
+
+.contrib-card {
+  padding: var(--s4) !important;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.contrib-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+}
+
+.contrib-card__icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.contrib-card__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--c-txt);
+  line-height: 1.4;
+}
+
+.contrib-card__repo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--c-mute2);
+  margin-top: 4px;
+}
+
+.contrib-card__status {
+  margin-left: auto;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.contrib-card__status--merged {
+  background: rgba(126,245,66,.12);
+  color: #7ef542;
+  border: 1px solid rgba(126,245,66,.25);
+}
+.contrib-card__status--open {
+  background: rgba(51,235,203,.12);
+  color: #33ebcb;
+  border: 1px solid rgba(51,235,203,.25);
+}
+
+.contrib-card__desc {
+  font-size: 13px;
+  color: var(--c-mute);
+  line-height: 1.65;
+  max-width: none;
+}
+
+.contrib-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: var(--s2);
+  border-top: 1px solid var(--c-border);
+  margin-top: auto;
+}
+
+.contrib-card__date {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--c-mute2);
+  margin-left: auto;
+}
+
+.contrib-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--c-acc);
+  transition: gap var(--t-fast), color var(--t-fast);
+}
+.contrib-card__link:hover {
+  gap: 10px;
+  color: var(--c-acc2);
+}
+
+/* MC Themed overrides */
+body:not([data-theme]) .contrib-card,
+body[data-theme="minecraft"] .contrib-card {
+  background: rgba(24,24,30,.92) !important;
+  border: 4px solid !important;
+  border-color: #6a6a74 #1a1a1e #1a1a1e #6a6a74 !important;
+  box-shadow: 0 0 0 4px #000 !important;
+  border-radius: 0 !important;
+}
+body:not([data-theme]) .contrib-card:hover,
+body[data-theme="minecraft"] .contrib-card:hover {
+  border-color: #ffe14d #7a6a1a #7a6a1a #ffe14d !important;
+}
+body:not([data-theme]) .contrib-card__title,
+body[data-theme="minecraft"] .contrib-card__title {
+  font-family: var(--px);
+  font-size: 11px;
+  color: #ffe14d;
+}
+
+/* Contrib stats bar */
+.contrib-stats {
+  display: flex;
+  gap: var(--s6);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: var(--s6);
+  padding: var(--s5);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+}
+body:not([data-theme]) .contrib-stats,
+body[data-theme="minecraft"] .contrib-stats {
+  background: rgba(24,24,30,.92);
+  border: 4px solid;
+  border-color: #6a6a74 #1a1a1e #1a1a1e #6a6a74;
+  box-shadow: 0 0 0 4px #000;
+  border-radius: 0;
+}
+
+.contrib-stat { text-align: center; }
+.contrib-stat__num {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--c-acc), var(--c-acc2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+body:not([data-theme]) .contrib-stat__num,
+body[data-theme="minecraft"] .contrib-stat__num {
+  background: linear-gradient(135deg, #7ef542, #ffe14d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-family: var(--px);
+  font-size: 1.2rem;
+}
+.contrib-stat__label {
+  font-size: 12px;
+  color: var(--c-mute);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-family: var(--f-mono);
+}
+
+/* ─── Education & Achievements Section ─────────────────────────── */
+.education-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s5);
+  align-items: start;
+  perspective: 1200px;
+}
+
+.edu-timeline {
+  display: grid;
+  gap: var(--s4);
+  position: relative;
+}
+
+.edu-timeline::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 20px;
+  bottom: 20px;
+  width: 2px;
+  background: linear-gradient(var(--c-acc), var(--c-acc2));
+  border-radius: var(--r-pill);
+}
+
+.edu-card {
+  padding-left: var(--s5) !important;
+  position: relative;
+  overflow: visible !important;
+}
+
+.edu-card__accent {
+  position: absolute;
+  left: -6px;
+  top: 22px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c-acc);
+  border: 3px solid var(--c-bg);
+  box-shadow: 0 0 0 2px var(--c-acc), 0 0 12px rgba(180,169,255,.3);
+  z-index: 2;
+}
+
+body:not([data-theme]) .edu-card__accent,
+body[data-theme="minecraft"] .edu-card__accent {
+  border-radius: 0;
+  background: #7ef542;
+  box-shadow: 0 0 0 2px #7ef542, 0 0 12px rgba(126,245,66,.3);
+}
+
+.edu-card__content {
+  padding-left: var(--s3);
+}
+
+.edu-card__year {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--c-acc);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.edu-card__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--c-txt);
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+.edu-card__institution {
+  font-size: 13px;
+  color: var(--c-mute);
+  margin-top: 4px;
+}
+
+.edu-card__desc {
+  font-size: 13px;
+  color: var(--c-mute2);
+  line-height: 1.6;
+  margin-top: 8px;
+  max-width: none;
+}
+
+body:not([data-theme]) .edu-card,
+body[data-theme="minecraft"] .edu-card {
+  background: rgba(24,24,30,.92) !important;
+  border: 4px solid !important;
+  border-color: #6a6a74 #1a1a1e #1a1a1e #6a6a74 !important;
+  box-shadow: 0 0 0 4px #000 !important;
+  border-radius: 0 !important;
+}
+body:not([data-theme]) .edu-card__title,
+body[data-theme="minecraft"] .edu-card__title {
+  font-family: var(--px);
+  font-size: 11px;
+  color: #ffe14d;
+}
+body:not([data-theme]) .edu-card__year,
+body[data-theme="minecraft"] .edu-card__year {
+  font-family: var(--px);
+  font-size: 9px;
+  color: #7ef542;
+}
+
+/* Achievements panel */
+.achievements-panel {
+  display: grid;
+  gap: var(--s3);
+}
+
+.achievements-panel__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--c-txt);
+  margin-bottom: var(--s2);
+}
+body:not([data-theme]) .achievements-panel__title,
+body[data-theme="minecraft"] .achievements-panel__title {
+  font-family: var(--px);
+  font-size: .75rem;
+  color: #ffe14d;
+  text-shadow: 2px 2px #000;
+}
+
+.achievement-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4) !important;
+}
+
+.achievement-item__icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.achievement-item__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--c-txt);
+}
+
+.achievement-item__desc {
+  font-size: 12.5px;
+  color: var(--c-mute);
+  line-height: 1.6;
+  margin-top: 4px;
+  max-width: none;
+}
+
+body:not([data-theme]) .achievement-item,
+body[data-theme="minecraft"] .achievement-item {
+  background: rgba(24,24,30,.92) !important;
+  border: 4px solid !important;
+  border-color: #6a6a74 #1a1a1e #1a1a1e #6a6a74 !important;
+  box-shadow: 0 0 0 4px #000 !important;
+  border-radius: 0 !important;
+}
+body:not([data-theme]) .achievement-item__title,
+body[data-theme="minecraft"] .achievement-item__title {
+  font-family: var(--px);
+  font-size: 10px;
+  color: #ffe14d;
+}
+
+/* ─── Terminal Theme Overrides for New Sections ─────────────────── */
+body[data-theme="terminal"] .contrib-card,
+body[data-theme="terminal"] .contrib-stats,
+body[data-theme="terminal"] .edu-card,
+body[data-theme="terminal"] .achievement-item {
+  background: rgba(0, 20, 5, 0.88) !important;
+  border: 1px solid #1f7a2e !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+body[data-theme="terminal"] .contrib-card:hover,
+body[data-theme="terminal"] .edu-card:hover,
+body[data-theme="terminal"] .achievement-item:hover {
+  border-color: #39ff14 !important;
+  box-shadow: 0 0 18px rgba(57, 255, 20, 0.16) !important;
+}
+body[data-theme="terminal"] .contrib-card__title,
+body[data-theme="terminal"] .edu-card__title,
+body[data-theme="terminal"] .achievements-panel__title,
+body[data-theme="terminal"] .achievement-item__title {
+  font-family: var(--f-mono);
+  color: #39ff14;
+}
+body[data-theme="terminal"] .contrib-card__status--merged {
+  background: #052a10;
+  color: #39ff14;
+  border-color: #1f7a2e;
+  border-radius: 0;
+}
+body[data-theme="terminal"] .contrib-card__link {
+  color: #39ff14;
+}
+body[data-theme="terminal"] .contrib-stat__num {
+  background: none;
+  -webkit-text-fill-color: #39ff14;
+  color: #39ff14;
+  font-family: var(--f-mono);
+  text-shadow: 0 0 12px rgba(57, 255, 20, 0.45);
+}
+body[data-theme="terminal"] .edu-timeline::before {
+  background: linear-gradient(#39ff14, #1f7a2e);
+}
+body[data-theme="terminal"] .edu-card__accent {
+  border-radius: 0;
+  background: #39ff14;
+  border-color: #020b05;
+  box-shadow: 0 0 0 2px #1f7a2e, 0 0 10px rgba(57, 255, 20, 0.4);
+}
+body[data-theme="terminal"] .edu-card__year {
+  color: #ffe14d;
+  font-family: var(--f-mono);
+}
+
+/* ─── 3D Perspective & Dynamic Specular Glare ───────────────────── */
+.projects__grid,
+.games-grid {
+  perspective: 1200px;
+}
+
+.proj-card,
+.contrib-card,
+.edu-card,
+.achievement-item,
+.quest-card,
+.game-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    transform var(--t-mid) var(--ease-spring),
+    border-color var(--t-mid),
+    box-shadow var(--t-mid) !important;
+  will-change: transform;
+}
+
+/* Glare overlay driven by --mx / --my from main.js without overriding theme bg */
+.proj-card::after,
+.contrib-card::after,
+.achievement-item::after,
+.quest-card::after,
+.game-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle 220px at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.09),
+    transparent 70%
+  );
+  transition: opacity 0.25s ease;
+  z-index: 4;
+}
+.proj-card.is-tilting::after,
+.contrib-card.is-tilting::after,
+.achievement-item.is-tilting::after,
+.quest-card.is-tilting::after,
+.game-card.is-tilting::after {
+  opacity: 1;
+}
+
+/* 3D depth pop on card titles when hovered */
+.proj-card__title,
+.contrib-card__title,
+.edu-card__title {
+  transform: translateZ(12px);
+}
+
+/* ── Nav tightening so 6 links fit cleanly at medium widths ── */
+@media (max-width: 1120px) and (min-width: 841px) {
+  .nav__link {
+    padding: 6px 7px;
+    font-size: 12px;
+  }
+  body:not([data-theme]) .nav__link,
+  body[data-theme="minecraft"] .nav__link {
+    font-size: 8px;
+    padding: 6px 5px;
+  }
+  .nav__cta { padding: 7px 12px; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .hero__layout {
+    grid-template-columns: 1fr;
+    gap: var(--s5);
+    padding-top: 132px;
+  }
+  .hero__mc-stage {
+    width: 240px;
+    height: 210px;
+    margin: 0 auto;
+  }
+  .mc-steve-bob {
+    animation-name: steve-idle-sm;
+  }
+  @keyframes steve-idle-sm {
+    0%, 100% { transform: translateY(0) scale(1.05); }
+    50%      { transform: translateY(-8px) scale(1.05); }
+  }
+}
+
+@media (max-width: 820px) {
+  .education-grid  { grid-template-columns: 1fr; }
+  .opensource-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .opensource-grid { grid-template-columns: 1fr; }
+  body:not([data-theme]) #mc-creeper,
+  body[data-theme="minecraft"] #mc-creeper {
+    display: none;
+  }
+}
+
+/* ─── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .mc-steve, .mc-steve-bob, .mc-steve__head,
+  .mc-steve__arm--left, .mc-steve__arm--right,
+  .mc-steve__leg--left, .mc-steve__leg--right,
+  .mc-steve-wrap::after,
+  .mc-block-3d, .mc-block-3d__cube {
+    animation: none !important;
+  }
+  .mc-steve-bob { transform: scale(1.3); }
+}

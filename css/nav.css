@@ -16,11 +16,19 @@
 }
 
 .nav.scrolled {
-  background: rgba(5,3,15,.72);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  background: rgba(5,3,15,.82);
   box-shadow: 0 1px 0 var(--glass-border), 0 4px 24px rgba(0,0,0,.3);
   border-bottom-color: var(--glass-border);
+}
+/* Put backdrop-filter on ::before instead of .nav so position:fixed .nav__links is never trapped */
+.nav.scrolled::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  pointer-events: none;
 }
 
 /* ── Logo ── */
@@ -126,26 +134,48 @@
 
 /* ── Mobile menu ── */
 @media (max-width: 840px) {
+  /* Prevent backdrop-filter on .nav from trapping fixed .nav__links inside 68px header */
+  .nav,
+  .nav.scrolled {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(8, 10, 18, 0.94);
+  }
   .nav__links {
     position: fixed;
-    inset: 68px 0 0 0;
-    background: rgba(5,3,15,.96);
-    backdrop-filter: var(--glass-blur-lg);
-    -webkit-backdrop-filter: var(--glass-blur-lg);
+    top: 68px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(100dvh - 68px);
+    background: rgba(5, 3, 15, 0.98);
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
-    gap: var(--s4);
+    padding: 36px 20px 48px;
+    overflow-y: auto;
+    gap: var(--s3);
     font-size: 18px;
     transform: translateX(100%);
     transition: transform var(--t-mid) var(--ease-spring);
     border-left: 1px solid var(--glass-border);
+    z-index: 95;
+  }
+  body:not([data-theme]) .nav__links,
+  body[data-theme="minecraft"] .nav__links {
+    top: 82px;
+    height: calc(100dvh - 82px);
+    background: rgba(12, 12, 18, 0.98);
+  }
+  body[data-theme="terminal"] .nav__links {
+    background: rgba(2, 11, 5, 0.98);
+    border-left-color: #1f7a2e;
   }
   .nav__links.open  { transform: none; }
   .nav__hamburger   { display: flex; }
   .nav__link::after { display: none; }
   .nav__link {
-    font-size: 18px;
+    font-size: 17px;
     padding: 10px 20px;
   }
 }

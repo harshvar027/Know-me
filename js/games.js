@@ -1,13 +1,13 @@
 /**
- * games.js — All mini-games for Nst-Poetfolio
+ * games.js — Mini-games for Minecraft & Terminal themes
  *
  * Minecraft theme:
  *   1. Creeper Whack — whack-a-mole with creepers (30 s)
- *   2. Dig Deep     — mine blocks, find diamond
+ *   2. Dig Deep      — mine blocks, find diamond
  *
  * Terminal theme:
- *   1. Hacker Typer — type anything, fill a fake terminal output
- *   2. Matrix Zap   — click falling matrix characters to "intercept" them
+ *   1. snake.sh      — Neon terminal Snake with $ packets, golden ★ bonuses, WASD/Arrows + D-pad/swipe
+ *   2. firewall.sh   — Neon Breakout / Firewall Breaker with mouse/touch/keyboard paddle & combos
  */
 (function () {
   var h = window._h || {};
@@ -19,7 +19,6 @@
   var CREEPER_URL = h.CREEPER_URL || "";
   var RM = h.RM || false;
   var GC = h.GC || ["#5fa83a"];
-  var DC = h.DC || ["#866043"];
 
   function $(id){ return document.getElementById(id); }
 
@@ -36,7 +35,6 @@
       var h2=document.createElement("button");
       h2.className="wh-hole"; h2.type="button";
       h2.setAttribute("aria-label","Hole "+(i+1));
-      // set dirt texture background if available
       if(BLOCKS.dirt && BLOCKS.dirt.u) {
         h2.style.backgroundImage = "url("+BLOCKS.dirt.u+")";
         h2.style.backgroundSize = "48px";
@@ -162,149 +160,481 @@
   }
 
   /* ════════════════════════════════════════════════════════════
-     GAME 3 (Terminal): HACKER TYPER
-     Type anything → a fake code terminal fills up.
-     Progress bar fills; "HACK COMPLETE" when full.
+     GAME 3 (Terminal): SNAKE.SH
+     360x220 canvas (18x11 grid of 20px cells)
   ═══════════════════════════════════════════════════════════ */
-  var HACK_CODE = [
-    "$ sudo nmap -sS -p 1-65535 192.168.1.0/24",
-    "Starting Nmap 7.94...",
-    "Scanning 256 hosts [65535 ports/host]",
-    "Discovered open port 22/tcp on 192.168.1.1",
-    "Discovered open port 443/tcp on 192.168.1.5",
-    "$ ssh -i ~/.ssh/id_rsa root@192.168.1.5",
-    "Last login: Thu Oct 29 00:12:41 2026 from 10.0.0.2",
-    "root@victim:~# cat /etc/shadow | head -5",
-    "root:$6$rounds=500000$salt$hash:19500:0:99999:7:::",
-    "root@victim:~# python3 crack.py --wordlist rockyou.txt",
-    "[###########...........] 55% — 3.2M/s",
-    "PASSWORD FOUND: ██████████",
-    "root@victim:~# chmod +x payload.sh && ./payload.sh",
-    "[ OK ] Deploying reverse shell on port 4444...",
-    "[ OK ] Persistence installed via cron",
-    "Connection from 10.0.0.99 established.",
-    ">>> SYSTEM COMPROMISED <<<",
-    ">>> ACCESS LEVEL: ROOT <<<",
-    "Exfiltrating /var/log /home /etc...",
-    "Done. 2.3 GB transferred.",
-    "Covering tracks... log files purged.",
-    "Mission complete. Disconnecting.",
-    "$ exit",
-  ].join("\n");
+  var snCv = $("snake-canvas");
+  if (snCv) {
+    var snCtx = snCv.getContext("2d");
+    var SN_CELL = 20, SN_COLS = 18, SN_ROWS = 11;
+    var snBody = [], snDir = {x:1,y:0}, snNext = {x:1,y:0};
+    var snFood = {x:12,y:5}, snBonus = null, snBonusTtl = 0;
+    var snScore = 0, snBest = 0, snRun = false, snTimer = null, snSparks = [];
+    try { snBest = +localStorage.getItem("hsk_snbest") || 0; } catch(e){}
+    if ($("snake-best")) $("snake-best").textContent = snBest;
 
-  var hackEl=$("hacker-output"), hackProg=$("hacker-bar"), hackStatus=$("hacker-status");
-  var hackPos=0, hackTotal=HACK_CODE.length, hackDone=false;
-
-  if(hackEl){
-    hackEl.textContent="";
-    hackStatus.textContent="// Start typing anywhere to begin hack...";
-
-    document.addEventListener("keydown",function(e){
-      var tgt=$("term-games");
-      if(!tgt||tgt.style.display==="none")return;
-      if(hackDone)return;
-      if(e.key.length===1||e.key==="Enter"||e.key==="Backspace"){
-        if(hackPos<hackTotal){
-          hackPos+=Math.floor(Math.random()*3)+1;
-          if(hackPos>hackTotal)hackPos=hackTotal;
-          hackEl.textContent=HACK_CODE.slice(0,hackPos);
-          hackEl.scrollTop=hackEl.scrollHeight;
-          var pct=hackPos/hackTotal;
-          if(hackProg) hackProg.style.width=(pct*100)+"%";
-          if(pct>=1){
-            hackDone=true;
-            hackStatus.textContent=">>> HACK COMPLETE — ACCESS GRANTED <<<";
-            hackStatus.style.color="#39ff14";
-            hackStatus.style.textShadow="0 0 12px #39ff14";
-            ach("hack","Elite Hacker","You hacked the mainframe 💻");
-          } else {
-            hackStatus.textContent="// Hacking... "+(pct*100|0)+"% complete";
+    function spawnFood(avoidBonus) {
+      var free = [];
+      for (var x = 0; x < SN_COLS; x++) {
+        for (var y = 0; y < SN_ROWS; y++) {
+          var hit = snBody.some(function(p){ return p.x === x && p.y === y; });
+          if (!hit && (!avoidBonus || !snBonus || snBonus.x !== x || snBonus.y !== y)) {
+            free.push({x:x, y:y});
           }
-          beep(200+hackPos%200,.02,"sine");
         }
       }
+      return free.length ? free[Math.random() * free.length | 0] : {x:0, y:0};
+    }
+
+    function addSnSparks(gx, gy, col) {
+      var cx = gx * SN_CELL + SN_CELL/2, cy = gy * SN_CELL + SN_CELL/2;
+      for (var i = 0; i < 10; i++) {
+        snSparks.push({
+          x: cx, y: cy,
+          vx: (Math.random() - 0.5) * 4,
+          vy: (Math.random() - 0.5) * 4,
+          life: 14, col: col
+        });
+      }
+    }
+
+    function drawSnakeFrame(msgOverlay) {
+      snCtx.fillStyle = "#020b05";
+      snCtx.fillRect(0, 0, snCv.width, snCv.height);
+
+      // Subtle terminal grid
+      snCtx.strokeStyle = "rgba(57,255,20,0.08)";
+      snCtx.lineWidth = 1;
+      for (var gx = 0; gx <= SN_COLS; gx++) {
+        snCtx.beginPath(); snCtx.moveTo(gx*SN_CELL, 0); snCtx.lineTo(gx*SN_CELL, snCv.height); snCtx.stroke();
+      }
+      for (var gy = 0; gy <= SN_ROWS; gy++) {
+        snCtx.beginPath(); snCtx.moveTo(0, gy*SN_CELL); snCtx.lineTo(snCv.width, gy*SN_CELL); snCtx.stroke();
+      }
+
+      // Regular food ($)
+      snCtx.fillStyle = "#39ff14";
+      snCtx.font = "bold 15px monospace";
+      snCtx.textAlign = "center";
+      snCtx.textBaseline = "middle";
+      snCtx.shadowColor = "#39ff14";
+      snCtx.shadowBlur = 8;
+      snCtx.fillText("$", snFood.x * SN_CELL + SN_CELL/2, snFood.y * SN_CELL + SN_CELL/2 + 1);
+
+      // Bonus star (★)
+      if (snBonus) {
+        snCtx.fillStyle = "#ffe14d";
+        snCtx.shadowColor = "#ffe14d";
+        snCtx.fillText("★", snBonus.x * SN_CELL + SN_CELL/2, snBonus.y * SN_CELL + SN_CELL/2 + 1);
+      }
+      snCtx.shadowBlur = 0;
+
+      // Snake body
+      snBody.forEach(function(seg, i) {
+        var isHead = i === 0;
+        snCtx.fillStyle = isHead ? "#7eff66" : (i % 2 === 0 ? "#39ff14" : "#24c90b");
+        var pad = isHead ? 1 : 2;
+        snCtx.fillRect(seg.x * SN_CELL + pad, seg.y * SN_CELL + pad, SN_CELL - pad*2, SN_CELL - pad*2);
+        if (isHead) {
+          snCtx.fillStyle = "#020b05";
+          snCtx.fillRect(seg.x * SN_CELL + 5, seg.y * SN_CELL + 5, 3, 3);
+          snCtx.fillRect(seg.x * SN_CELL + 12, seg.y * SN_CELL + 5, 3, 3);
+        }
+      });
+
+      // Sparks
+      snSparks = snSparks.filter(function(s) {
+        s.x += s.vx; s.y += s.vy; s.life--;
+        snCtx.fillStyle = s.col;
+        snCtx.globalAlpha = Math.max(0, s.life / 14);
+        snCtx.fillRect(s.x, s.y, 3, 3);
+        snCtx.globalAlpha = 1;
+        return s.life > 0;
+      });
+
+      if (msgOverlay) {
+        snCtx.fillStyle = "rgba(2, 11, 5, 0.78)";
+        snCtx.fillRect(0, 0, snCv.width, snCv.height);
+        snCtx.fillStyle = "#39ff14";
+        snCtx.font = "bold 15px monospace";
+        snCtx.fillText(msgOverlay, snCv.width/2, snCv.height/2 - 8);
+        snCtx.fillStyle = "#7fd69a";
+        snCtx.font = "12px monospace";
+        snCtx.fillText("Press ▶ Run snake.sh to play", snCv.width/2, snCv.height/2 + 16);
+      }
+    }
+
+    function resetSnakeState() {
+      snBody = [{x:5,y:5},{x:4,y:5},{x:3,y:5}];
+      snDir = {x:1,y:0}; snNext = {x:1,y:0};
+      snScore = 0; snBonus = null; snBonusTtl = 0; snSparks = [];
+      snFood = spawnFood(false);
+      if ($("snake-score")) $("snake-score").textContent = 0;
+      if ($("snake-len")) $("snake-len").textContent = 3;
+    }
+
+    function setSnDir(name) {
+      if (!snRun) return;
+      if (name === "up"    && snDir.y !== 1)  snNext = {x:0, y:-1};
+      if (name === "down"  && snDir.y !== -1) snNext = {x:0, y:1};
+      if (name === "left"  && snDir.x !== 1)  snNext = {x:-1, y:0};
+      if (name === "right" && snDir.x !== -1) snNext = {x:1, y:0};
+    }
+
+    function endSnake() {
+      snRun = false;
+      clearTimeout(snTimer);
+      var nb = snScore > snBest;
+      if (nb) {
+        snBest = snScore;
+        if ($("snake-best")) $("snake-best").textContent = snBest;
+        try { localStorage.setItem("hsk_snbest", snBest); } catch(e){}
+      }
+      beep(140, 0.2, "sawtooth");
+      if ($("snake-go")) { $("snake-go").disabled = false; $("snake-go").textContent = "↻ Play again"; }
+      if ($("snake-msg")) $("snake-msg").textContent = "SEGFAULT! Score " + snScore + (nb ? " 🏆 NEW BEST!" : "");
+      drawSnakeFrame("GAME OVER — SCORE: " + snScore);
+    }
+
+    function stepSnake() {
+      if (!snRun) return;
+      snDir = snNext;
+      var head = { x: snBody[0].x + snDir.x, y: snBody[0].y + snDir.y };
+
+      if (head.x < 0 || head.x >= SN_COLS || head.y < 0 || head.y >= SN_ROWS ||
+          snBody.some(function(p){ return p.x === head.x && p.y === head.y; })) {
+        endSnake();
+        return;
+      }
+
+      snBody.unshift(head);
+
+      var ate = (head.x === snFood.x && head.y === snFood.y);
+      var ateBonus = (snBonus && head.x === snBonus.x && head.y === snBonus.y);
+
+      if (ate) {
+        snScore += 10;
+        addSnSparks(head.x, head.y, "#39ff14");
+        beep(580, 0.05, "square");
+        snFood = spawnFood(true);
+        if (!snBonus && Math.random() < 0.25) {
+          snBonus = spawnFood(false);
+          snBonusTtl = 45;
+        }
+      } else if (ateBonus) {
+        snScore += 30;
+        addSnSparks(head.x, head.y, "#ffe14d");
+        beep(880, 0.08, "square");
+        snBonus = null;
+      } else {
+        snBody.pop();
+      }
+
+      if (snBonus) {
+        snBonusTtl--;
+        if (snBonusTtl <= 0) snBonus = null;
+      }
+
+      if ($("snake-score")) $("snake-score").textContent = snScore;
+      if ($("snake-len")) $("snake-len").textContent = snBody.length;
+      if (snScore >= 100) ach("snake100", "Root Serpent", "Scored 100+ in snake.sh");
+
+      drawSnakeFrame(null);
+      var delay = Math.max(70, 145 - Math.floor(snScore / 25) * 6);
+      snTimer = setTimeout(stepSnake, delay);
+    }
+
+    resetSnakeState();
+    drawSnakeFrame("SNAKE.SH READY");
+
+    var snBtn = $("snake-go");
+    if (snBtn) {
+      snBtn.onclick = function() {
+        clearTimeout(snTimer);
+        resetSnakeState();
+        snRun = true;
+        this.disabled = true;
+        if ($("snake-msg")) $("snake-msg").textContent = "Running... collect $ packets!";
+        stepSnake();
+      };
+    }
+
+    document.querySelectorAll(".dpad-btn").forEach(function(btn) {
+      btn.onclick = function() { setSnDir(this.dataset.dir); };
     });
 
-    var resetHack=$("hacker-reset");
-    if(resetHack) resetHack.onclick=function(){
-      hackPos=0; hackDone=false;
-      hackEl.textContent="";
-      if(hackProg) hackProg.style.width="0%";
-      hackStatus.textContent="// Start typing anywhere to begin hack...";
-      hackStatus.style.color=""; hackStatus.style.textShadow="";
-    };
+    // Touch swipe on snake canvas
+    var swX = 0, swY = 0;
+    snCv.addEventListener("touchstart", function(e) {
+      if (e.touches[0]) { swX = e.touches[0].clientX; swY = e.touches[0].clientY; }
+    }, {passive: true});
+    snCv.addEventListener("touchend", function(e) {
+      if (!snRun || !e.changedTouches[0]) return;
+      var dx = e.changedTouches[0].clientX - swX;
+      var dy = e.changedTouches[0].clientY - swY;
+      if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return;
+      if (Math.abs(dx) > Math.abs(dy)) setSnDir(dx > 0 ? "right" : "left");
+      else setSnDir(dy > 0 ? "down" : "up");
+    }, {passive: true});
+
+    document.addEventListener("keydown", function(e) {
+      if (!snRun) return;
+      var tag = e.target && e.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      var map = {
+        ArrowUp:"up", w:"up", W:"up",
+        ArrowDown:"down", s:"down", S:"down",
+        ArrowLeft:"left", a:"left", A:"left",
+        ArrowRight:"right", d:"right", D:"right"
+      };
+      if (map[e.key]) {
+        e.preventDefault();
+        setSnDir(map[e.key]);
+      }
+    });
   }
 
   /* ════════════════════════════════════════════════════════════
-     GAME 4 (Terminal): MATRIX ZAP
-     Matrix characters fall; click them to zap. 30 s timer.
+     GAME 4 (Terminal): FIREWALL.SH (Neon Breakout)
+     360x220 canvas
   ═══════════════════════════════════════════════════════════ */
-  var zapCanvas=$("zap-canvas"), zapScore=0, zapBest=0, zapRun=false, zapRaf, zapTickL;
-  try{zapBest=+localStorage.getItem("hsk_zapbest")||0;}catch(e){}
+  var fwCv = $("fw-canvas");
+  if (fwCv) {
+    var fwCtx = fwCv.getContext("2d");
+    var FW_W = 360, FW_H = 220;
+    var fwRun = false, fwRaf = null;
+    var fwScore = 0, fwLives = 3, fwLvl = 1, fwCombo = 0, fwBest = 0;
+    try { fwBest = +localStorage.getItem("hsk_fwbest") || 0; } catch(e){}
+    if ($("fw-best")) $("fw-best").textContent = fwBest;
 
-  if(zapCanvas){
-    var zapCtx=zapCanvas.getContext("2d");
-    var ZAP_W=zapCanvas.width=zapCanvas.offsetWidth||400;
-    var ZAP_H=zapCanvas.height=200;
-    var COLS=Math.floor(ZAP_W/18);
-    var drops=[], zapTime=30;
+    var pad = { w: 72, h: 10, x: (FW_W - 72)/2, y: FW_H - 18, vx: 0 };
+    var ball = { x: FW_W/2, y: FW_H - 30, vx: 2.5, vy: -2.7, r: 5 };
+    var bricks = [], fwSparks = [];
 
-    for(var i=0;i<COLS;i++) drops[i]={y:Math.random()*-30|0,speed:.3+Math.random()*.5,ch:""};
-
-    function zapChar(){ return String.fromCharCode(12448+(Math.random()*90|0)); }
-    for(var i=0;i<COLS;i++) drops[i].ch=zapChar();
-
-    function drawZap(){
-      if(!zapRun) return;
-      zapCtx.fillStyle="rgba(2,11,5,.18)";
-      zapCtx.fillRect(0,0,ZAP_W,ZAP_H);
-      for(var i=0;i<COLS;i++){
-        zapCtx.fillStyle="#39ff14";
-        zapCtx.font="bold 15px monospace";
-        drops[i].ch=zapChar();
-        zapCtx.fillText(drops[i].ch, i*18, drops[i].y*18);
-        drops[i].y+=drops[i].speed;
-        if(drops[i].y*18>ZAP_H) drops[i].y=-(Math.random()*20|0);
+    function buildBricks(lvl) {
+      bricks = [];
+      var rows = Math.min(5, 3 + lvl - 1), cols = 8;
+      var bw = 38, bh = 13, gap = 4, offX = 14, offY = 20;
+      for (var r = 0; r < rows; r++) {
+        for (var c = 0; c < cols; c++) {
+          var hp = (r === 0 && lvl >= 1) ? 2 : 1;
+          bricks.push({
+            x: offX + c * (bw + gap),
+            y: offY + r * (bh + gap),
+            w: bw, h: bh, hp: hp,
+            col: hp === 2 ? "#ffe14d" : (r % 2 === 0 ? "#39ff14" : "#33ebcb")
+          });
+        }
       }
-      zapRaf=requestAnimationFrame(drawZap);
     }
 
-    zapCanvas.onclick=function(e){
-      if(!zapRun)return;
-      var rect=zapCanvas.getBoundingClientRect();
-      var mx=e.clientX-rect.left, my=e.clientY-rect.top;
-      var col=Math.floor(mx/18);
-      if(col>=0&&col<COLS&&Math.abs(drops[col].y*18-my)<20){
-        drops[col].y=-(Math.random()*20|0);
-        zapScore++; $("zap-score").textContent=zapScore;
-        beep(800+col*30,.04,"sine");
-        // flash
-        zapCtx.fillStyle="rgba(57,255,20,.35)";
-        zapCtx.fillRect(col*18,0,18,ZAP_H);
-      }
-    };
+    function resetBall() {
+      ball.x = pad.x + pad.w/2;
+      ball.y = pad.y - 8;
+      var sp = 2.4 + (fwLvl - 1) * 0.25;
+      ball.vx = (Math.random() > 0.5 ? 1 : -1) * sp;
+      ball.vy = -sp * 1.05;
+      fwCombo = 0;
+    }
 
-    var zapBtn=$("zap-go");
-    if(zapBtn){
-      $("zap-best").textContent=zapBest;
-      zapBtn.onclick=function(){
-        zapScore=0; zapTime=30; zapRun=true;
-        $("zap-score").textContent=0; $("zap-time").textContent=30;
-        $("zap-msg").textContent="ZAP the falling characters!"; this.disabled=true;
-        drawZap();
-        zapTickL=setInterval(function(){
-          zapTime--; $("zap-time").textContent=zapTime;
-          if(zapTime<=0){
-            clearInterval(zapTickL); zapRun=false; cancelAnimationFrame(zapRaf);
-            zapCtx.clearRect(0,0,ZAP_W,ZAP_H);
-            zapBtn.disabled=false; zapBtn.textContent="Play again";
-            var nb=zapScore>zapBest;
-            if(nb){zapBest=zapScore;$("zap-best").textContent=zapBest;
-              try{localStorage.setItem("hsk_zapbest",zapBest);}catch(e){}}
-            $("zap-msg").textContent="Time's up! You zapped "+zapScore+(nb?" 🏆 NEW BEST!":"");
-            if(zapScore>=30) ach("zap30","Neo","30+ zaps in one round");
-          }
-        },1000);
+    function addFwSparks(x, y, col) {
+      for (var i = 0; i < 8; i++) {
+        fwSparks.push({
+          x: x, y: y,
+          vx: (Math.random() - 0.5) * 4.5,
+          vy: (Math.random() - 0.5) * 4.5,
+          life: 16, col: col
+        });
+      }
+    }
+
+    function drawFwFrame(overlayTitle) {
+      fwCtx.fillStyle = "#020b05";
+      fwCtx.fillRect(0, 0, FW_W, FW_H);
+
+      // Scanline grid
+      fwCtx.strokeStyle = "rgba(57,255,20,0.06)";
+      for (var y = 0; y < FW_H; y += 14) {
+        fwCtx.beginPath(); fwCtx.moveTo(0, y); fwCtx.lineTo(FW_W, y); fwCtx.stroke();
+      }
+
+      // Bricks
+      bricks.forEach(function(b) {
+        if (b.hp <= 0) return;
+        fwCtx.fillStyle = b.hp === 2 ? "#ffe14d" : b.col;
+        fwCtx.fillRect(b.x, b.y, b.w, b.h);
+        fwCtx.strokeStyle = "#020b05";
+        fwCtx.strokeRect(b.x, b.y, b.w, b.h);
+      });
+
+      // Paddle
+      fwCtx.fillStyle = "#39ff14";
+      fwCtx.shadowColor = "#39ff14";
+      fwCtx.shadowBlur = 10;
+      fwCtx.fillRect(pad.x, pad.y, pad.w, pad.h);
+      fwCtx.shadowBlur = 0;
+
+      // Ball
+      fwCtx.fillStyle = "#fff";
+      fwCtx.beginPath();
+      fwCtx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+      fwCtx.fill();
+
+      // Sparks
+      fwSparks = fwSparks.filter(function(s) {
+        s.x += s.vx; s.y += s.vy; s.life--;
+        fwCtx.fillStyle = s.col;
+        fwCtx.globalAlpha = Math.max(0, s.life / 16);
+        fwCtx.fillRect(s.x, s.y, 3, 3);
+        fwCtx.globalAlpha = 1;
+        return s.life > 0;
+      });
+
+      if (overlayTitle) {
+        fwCtx.fillStyle = "rgba(2, 11, 5, 0.78)";
+        fwCtx.fillRect(0, 0, FW_W, FW_H);
+        fwCtx.fillStyle = "#39ff14";
+        fwCtx.font = "bold 15px monospace";
+        fwCtx.textAlign = "center";
+        fwCtx.fillText(overlayTitle, FW_W/2, FW_H/2 - 8);
+        fwCtx.fillStyle = "#7fd69a";
+        fwCtx.font = "12px monospace";
+        fwCtx.fillText("Click ▶ Breach Firewall to launch", FW_W/2, FW_H/2 + 16);
+      }
+    }
+
+    function endFw(msg) {
+      fwRun = false;
+      cancelAnimationFrame(fwRaf);
+      var nb = fwScore > fwBest;
+      if (nb) {
+        fwBest = fwScore;
+        if ($("fw-best")) $("fw-best").textContent = fwBest;
+        try { localStorage.setItem("hsk_fwbest", fwBest); } catch(e){}
+      }
+      if ($("fw-go")) { $("fw-go").disabled = false; $("fw-go").textContent = "↻ Breach Again"; }
+      if ($("fw-msg")) $("fw-msg").textContent = msg + " Score: " + fwScore + (nb ? " 🏆 NEW BEST!" : "");
+      drawFwFrame("FIREWALL REPORT — SCORE: " + fwScore);
+    }
+
+    function tickFw() {
+      if (!fwRun) return;
+      pad.x = Math.max(0, Math.min(FW_W - pad.w, pad.x + pad.vx));
+
+      ball.x += ball.vx;
+      ball.y += ball.vy;
+
+      // Wall bounce
+      if (ball.x - ball.r < 0) { ball.x = ball.r; ball.vx = Math.abs(ball.vx); beep(420, 0.02); }
+      if (ball.x + ball.r > FW_W) { ball.x = FW_W - ball.r; ball.vx = -Math.abs(ball.vx); beep(420, 0.02); }
+      if (ball.y - ball.r < 0) { ball.y = ball.r; ball.vy = Math.abs(ball.vy); beep(420, 0.02); }
+
+      // Paddle bounce
+      if (ball.vy > 0 &&
+          ball.y + ball.r >= pad.y &&
+          ball.y - ball.r <= pad.y + pad.h &&
+          ball.x >= pad.x - 4 && ball.x <= pad.x + pad.w + 4) {
+        var hitRatio = ((ball.x - (pad.x + pad.w/2)) / (pad.w/2));
+        var speed = Math.min(4.6, Math.hypot(ball.vx, ball.vy) * 1.015);
+        ball.vx = hitRatio * speed * 0.9;
+        ball.vy = -Math.sqrt(Math.max(2.5, speed * speed - ball.vx * ball.vx));
+        ball.y = pad.y - ball.r;
+        fwCombo = 0;
+        beep(540, 0.03, "triangle");
+      }
+
+      // Brick collisions
+      var alive = 0;
+      for (var i = 0; i < bricks.length; i++) {
+        var b = bricks[i];
+        if (b.hp <= 0) continue;
+        alive++;
+        if (ball.x + ball.r > b.x && ball.x - ball.r < b.x + b.w &&
+            ball.y + ball.r > b.y && ball.y - ball.r < b.y + b.h) {
+          b.hp--;
+          ball.vy = -ball.vy;
+          fwCombo++;
+          fwScore += 10 + Math.min(40, (fwCombo - 1) * 5);
+          if ($("fw-score")) $("fw-score").textContent = fwScore;
+          addFwSparks(b.x + b.w/2, b.y + b.h/2, b.col);
+          beep(640 + Math.min(400, fwCombo * 30), 0.04, "square");
+          if (b.hp <= 0) alive--;
+          break;
+        }
+      }
+
+      if (alive === 0) {
+        fwLvl++;
+        if ($("fw-lvl")) $("fw-lvl").textContent = fwLvl;
+        ach("fwclr", "Firewall Cleared", "Reached Level " + fwLvl + " in firewall.sh!");
+        buildBricks(fwLvl);
+        resetBall();
+      }
+
+      // Bottom miss
+      if (ball.y - ball.r > FW_H) {
+        fwLives--;
+        if ($("fw-lives")) $("fw-lives").textContent = Math.max(0, fwLives);
+        beep(150, 0.16, "sawtooth");
+        if (fwLives <= 0) {
+          endFw("CONNECTION LOST.");
+          return;
+        }
+        resetBall();
+      }
+
+      if (fwScore >= 300) ach("fw300", "Netrunner", "300+ points in firewall.sh");
+      drawFwFrame(null);
+      fwRaf = requestAnimationFrame(tickFw);
+    }
+
+    buildBricks(1);
+    resetBall();
+    drawFwFrame("FIREWALL.SH READY");
+
+    function movePaddleClient(clientX) {
+      var rect = fwCv.getBoundingClientRect();
+      if (!rect.width) return;
+      var x = (clientX - rect.left) * (FW_W / rect.width);
+      pad.x = Math.max(0, Math.min(FW_W - pad.w, x - pad.w/2));
+    }
+
+    fwCv.addEventListener("pointermove", function(e) {
+      if (fwRun) movePaddleClient(e.clientX);
+    });
+    fwCv.addEventListener("touchmove", function(e) {
+      if (fwRun && e.touches[0]) {
+        e.preventDefault();
+        movePaddleClient(e.touches[0].clientX);
+      }
+    }, {passive: false});
+
+    document.addEventListener("keydown", function(e) {
+      if (!fwRun) return;
+      var tag = e.target && e.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (e.key === "a" || e.key === "A" || e.key === "ArrowLeft") pad.vx = -5.5;
+      if (e.key === "d" || e.key === "D" || e.key === "ArrowRight") pad.vx = 5.5;
+    });
+    document.addEventListener("keyup", function(e) {
+      if (e.key === "a" || e.key === "A" || e.key === "ArrowLeft" ||
+          e.key === "d" || e.key === "D" || e.key === "ArrowRight") pad.vx = 0;
+    });
+
+    var fwBtn = $("fw-go");
+    if (fwBtn) {
+      fwBtn.onclick = function() {
+        cancelAnimationFrame(fwRaf);
+        fwScore = 0; fwLives = 3; fwLvl = 1; fwCombo = 0; fwSparks = [];
+        pad.x = (FW_W - pad.w)/2; pad.vx = 0;
+        buildBricks(1); resetBall();
+        if ($("fw-score")) $("fw-score").textContent = 0;
+        if ($("fw-lives")) $("fw-lives").textContent = 3;
+        if ($("fw-lvl")) $("fw-lvl").textContent = 1;
+        if ($("fw-msg")) $("fw-msg").textContent = "Breach active! Break all nodes.";
+        fwRun = true;
+        this.disabled = true;
+        tickFw();
       };
     }
   }

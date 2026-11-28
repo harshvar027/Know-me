@@ -18,13 +18,14 @@
   <!-- Styles -->
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/nav.css?v=3">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/themes.css?v=3">
   <link rel="stylesheet" href="css/icons.css">
-  <link rel="stylesheet" href="css/games.css">
+  <link rel="stylesheet" href="css/games.css?v=2">
   <link rel="stylesheet" href="css/upgrades.css">
+  <link rel="stylesheet" href="css/steve3d.css?v=4">
 
   <!-- SVG icon sprite (inline for no extra request) -->
   <style>#svg-sprite{position:absolute;width:0;height:0;overflow:hidden}</style>
@@ -76,12 +77,12 @@
 <nav class="nav" aria-label="Main navigation">
   <a href="#top" class="nav__logo">hsh<span>.</span>dev</a>
   <ul class="nav__links" role="list">
-    <li><a href="#about"    class="nav__link">About</a></li>
-    <li><a href="#projects" class="nav__link">Projects</a></li>
-    <li><a href="#skills"   class="nav__link">Skills</a></li>
-    <li><a href="#games"    class="nav__link">Games</a></li>
-    <li><a href="#code"     class="nav__link">Code</a></li>
-    <li><a href="#contact"  class="nav__link">Contact</a></li>
+    <li><a href="#about"        class="nav__link">About</a></li>
+    <li><a href="#skills"       class="nav__link">Skills</a></li>
+    <li><a href="#opensource"    class="nav__link">Open Source</a></li>
+    <li><a href="#projects"     class="nav__link">Projects</a></li>
+    <li><a href="#education"    class="nav__link">Education</a></li>
+    <li><a href="#contact"      class="nav__link">Contact</a></li>
     <li><button id="theme-btn" type="button" data-tip="Cycle themes">⛏ Minecraft</button></li>
     <li><button id="mc-night" type="button" style="background:none;border:none;color:var(--c-mute);cursor:pointer;font-size:15px;padding:6px 8px;" aria-label="Toggle night">🌙</button></li>
     <li><button id="mc-sound" type="button" style="background:none;border:none;color:var(--c-mute);cursor:pointer;font-size:15px;padding:6px 8px;" aria-label="Toggle sound">🔇</button></li>
@@ -110,35 +111,122 @@
   </div>
   <button id="mc-creeper" type="button" aria-label="Creeper — click at your own risk"><img alt="" src=""></button>
 
-  <!-- Hero text — wrapped in MC panel for day visibility -->
-  <div style="position:relative;z-index:2;padding:130px var(--s4) 0;width:100%;max-width:1080px;margin:0 auto;">
-    <p class="hero__eyebrow">Based in Jaipur, Rajasthan — India</p>
-    <h1 class="hero__name" style="margin-top:var(--s3);">
-      Harshvardhan
-      <span>Singh Shekhawat</span>
-    </h1>
+  <!-- Hero layout: Left content + Right 3D Minecraft Stage -->
+  <div class="hero__layout">
+    <div class="hero__content">
+      <p class="hero__eyebrow">Based in Jaipur, Rajasthan — India</p>
+      <h1 class="hero__name" style="margin-top:var(--s3);">
+        Harshvardhan
+        <span>Singh Shekhawat</span>
+      </h1>
 
-    <!-- The dark panel for Minecraft readability -->
-    <div class="mc-hero-panel">
-      <p class="hero__tagline">
-        <span id="typewriter"></span><span class="cursor" aria-hidden="true"></span>
-      </p>
-      <p class="hero__desc" style="margin-top:var(--s2);">
-        I build frontends that feel fast and look deliberate, and sharpen
-        problem-solving through competitive programming.
-        Batch&nbsp;Hopper&nbsp;·&nbsp;Compiler. Future SDE at an HFT firm.
-      </p>
-      <div class="hero__btns" style="justify-content:flex-start;margin-top:var(--s4);">
-        <a href="#projects" class="btn btn--primary">View projects ↓</a>
-        <a href="#contact"  class="btn btn--ghost">Say hi ✌️</a>
+      <!-- The dark panel for Minecraft readability -->
+      <div class="mc-hero-panel">
+        <p class="hero__tagline">
+          <span id="typewriter"></span><span class="cursor" aria-hidden="true"></span>
+        </p>
+        <p class="hero__desc" style="margin-top:var(--s2);">
+          I build frontends that feel fast and look deliberate, and sharpen
+          problem-solving through competitive programming.
+          Batch&nbsp;Hopper&nbsp;·&nbsp;Compiler. Future SDE at an HFT firm.
+        </p>
+        <div class="hero__btns" style="justify-content:flex-start;margin-top:var(--s4);">
+          <a href="#opensource" class="btn btn--primary">Open Source ↓</a>
+          <a href="#projects"   class="btn btn--ghost">View projects</a>
+          <a href="#contact"    class="btn btn--ghost">Say hi ✌️</a>
+        </div>
+      </div>
+
+      <!-- Stats (alt themes only; hidden in MC via themes.css) -->
+      <div class="hero__stats" style="margin-top:var(--s5);">
+        <div class="hero__stat"><div class="hero__stat-num">10</div><div class="hero__stat-label">S&amp;AI PRs</div></div>
+        <div class="hero__stat"><div class="hero__stat-num">4+</div><div class="hero__stat-label">Projects shipped</div></div>
+        <div class="hero__stat"><div class="hero__stat-num">5</div><div class="hero__stat-label">Languages</div></div>
       </div>
     </div>
 
-    <!-- Stats (alt themes only; hidden in MC via themes.css) -->
-    <div class="hero__stats" style="margin-top:var(--s5);">
-      <div class="hero__stat"><div class="hero__stat-num">2+</div><div class="hero__stat-label">Projects shipped</div></div>
-      <div class="hero__stat"><div class="hero__stat-num">5</div><div class="hero__stat-label">Languages</div></div>
-      <div class="hero__stat"><div class="hero__stat-num">∞</div><div class="hero__stat-label">Problems solved</div></div>
+    <!-- 3D Minecraft Character & Floating Voxel Blocks Stage -->
+    <div class="hero__mc-stage">
+      <!-- Floating 3D Grass Block -->
+      <div class="mc-block-3d mc-block-3d--grass" aria-hidden="true">
+        <div class="mc-block-3d__cube">
+          <div class="mc-block-3d__face mc-block-3d__face--front"></div>
+          <div class="mc-block-3d__face mc-block-3d__face--back"></div>
+          <div class="mc-block-3d__face mc-block-3d__face--left"></div>
+          <div class="mc-block-3d__face mc-block-3d__face--right"></div>
+          <div class="mc-block-3d__face mc-block-3d__face--top"></div>
+          <div class="mc-block-3d__face mc-block-3d__face--bottom"></div>
+        </div>
+      </div>
+
+      <!-- 3D Minecraft Steve Character (Interactive) -->
+      <button class="mc-steve-wrap" id="mc-steve" type="button" aria-label="3D Minecraft Steve — click to jump and wave" data-tip="Click Steve!">
+        <span class="mc-steve__tag" aria-hidden="true">Harsh</span>
+        <div class="mc-steve-bob">
+          <div class="mc-steve">
+            <div class="mc-steve__head">
+              <div class="mc-steve__face mc-steve__face--front"></div>
+              <div class="mc-steve__face mc-steve__face--back"></div>
+              <div class="mc-steve__face mc-steve__face--left"></div>
+              <div class="mc-steve__face mc-steve__face--right"></div>
+              <div class="mc-steve__face mc-steve__face--top"></div>
+              <div class="mc-steve__face mc-steve__face--bottom"></div>
+            </div>
+            <div class="mc-steve__body">
+              <div class="mc-steve__face mc-steve__face--front"></div>
+              <div class="mc-steve__face mc-steve__face--back"></div>
+              <div class="mc-steve__face mc-steve__face--left"></div>
+              <div class="mc-steve__face mc-steve__face--right"></div>
+              <div class="mc-steve__face mc-steve__face--top"></div>
+              <div class="mc-steve__face mc-steve__face--bottom"></div>
+            </div>
+            <div class="mc-steve__arm mc-steve__arm--left">
+              <div class="mc-steve__face mc-steve__face--front"></div>
+              <div class="mc-steve__face mc-steve__face--back"></div>
+              <div class="mc-steve__face mc-steve__face--left"></div>
+              <div class="mc-steve__face mc-steve__face--right"></div>
+              <div class="mc-steve__face mc-steve__face--top"></div>
+              <div class="mc-steve__face mc-steve__face--bottom"></div>
+            </div>
+            <div class="mc-steve__arm mc-steve__arm--right">
+              <div class="mc-steve__face mc-steve__face--front"></div>
+              <div class="mc-steve__face mc-steve__face--back"></div>
+              <div class="mc-steve__face mc-steve__face--left"></div>
+              <div class="mc-steve__face mc-steve__face--right"></div>
+              <div class="mc-steve__face mc-steve__face--top"></div>
+              <div class="mc-steve__face mc-steve__face--bottom"></div>
+            </div>
+            <div class="mc-steve__leg mc-steve__leg--left">
+              <div class="mc-steve__face mc-steve__face--front"></div>
+              <div class="mc-steve__face mc-steve__face--back"></div>
+              <div class="mc-steve__face mc-steve__face--left"></div>
+              <div class="mc-steve__face mc-steve__face--right"></div>
+              <div class="mc-steve__face mc-steve__face--top"></div>
+              <div class="mc-steve__face mc-steve__face--bottom"></div>
+            </div>
+            <div class="mc-steve__leg mc-steve__leg--right">
+              <div class="mc-steve__face mc-steve__face--front"></div>
+              <div class="mc-steve__face mc-steve__face--back"></div>
+              <div class="mc-steve__face mc-steve__face--left"></div>
+              <div class="mc-steve__face mc-steve__face--right"></div>
+              <div class="mc-steve__face mc-steve__face--top"></div>
+              <div class="mc-steve__face mc-steve__face--bottom"></div>
+            </div>
+          </div>
+        </div>
+      </button>
+
+      <!-- Floating 3D Diamond Ore Block -->
+      <div class="mc-block-3d mc-block-3d--diamond" aria-hidden="true">
+        <div class="mc-block-3d__cube">
+          <div class="mc-block-3d__face mc-block-3d__face--front"></div>
+          <div class="mc-block-3d__face mc-block-3d__face--back"></div>
+          <div class="mc-block-3d__face mc-block-3d__face--left"></div>
+          <div class="mc-block-3d__face mc-block-3d__face--right"></div>
+          <div class="mc-block-3d__face mc-block-3d__face--top"></div>
+          <div class="mc-block-3d__face mc-block-3d__face--bottom"></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -155,14 +243,15 @@
     <p class="section__label reveal">Who am I</p>
     <h2 class="section__title reveal" data-delay="1">Meet the Player</h2>
     <div class="section-divider reveal" data-delay="2"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:start;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:start;" class="about-grid">
       <div class="reveal" data-delay="2">
         <p style="color:var(--c-mute);line-height:1.9;margin-bottom:var(--s4);font-size:15px;">
-          I'm a student from Jaipur, Rajasthan with a love for clean interfaces and fast code.
+          I'm <strong style="color:var(--c-txt);">Harshvardhan Singh Shekhawat</strong>, a student from Jaipur, Rajasthan with a love for clean interfaces and fast code.
           I turn ideas into working products and practice competitive programming to keep my problem-solving sharp.
         </p>
         <p style="color:var(--c-mute);line-height:1.9;font-size:15px;">
           My goal: a software engineering role at a high-frequency trading firm where performance is measured in microseconds.
+          I'm passionate about building full-stack web applications, contributing to open source, and exploring systems programming with C++ and Rust.
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--s5);">
           <span class="tag" style="font-size:12px;padding:6px 14px;">📍 Jaipur, Rajasthan</span>
@@ -191,85 +280,7 @@
   </div>
 </section>
 
-<!-- ── PROJECTS ──────────────────────────────────────────────────── -->
-<section class="section" id="projects" style="position:relative;z-index:1;">
-  <div class="wrap">
-    <p class="section__label reveal">What I've built</p>
-    <h2 class="section__title reveal" data-delay="1">Projects</h2>
-    <div class="section-divider reveal" data-delay="2"></div>
-    <div class="projects__grid">
-
-      <!-- YS Washing -->
-      <article class="proj-card reveal" data-delay="1">
-        <div class="proj-card__thumb" style="background:linear-gradient(135deg,#0d1b0a,#1a4020);">
-          <span style="font-size:3rem;">🧺</span>
-        </div>
-        <div class="proj-card__body">
-          <h3 class="proj-card__title">YS Washing App</h3>
-          <p class="proj-card__desc">Laundry management for my hostel — order placement, live status tracking, and a staff dashboard.</p>
-          <div class="proj-card__tags">
-            <span class="tag"><svg class="icon" style="width:12px;height:12px;color:#61DAFB;margin-right:4px;"><use href="#icon-react"/></svg>React</span>
-            <span class="tag"><svg class="icon" style="width:12px;height:12px;margin-right:4px;"><use href="#icon-vercel"/></svg>Vercel</span>
-            <span class="tag">UX</span>
-          </div>
-        </div>
-        <div class="proj-card__links">
-          <a href="https://yswashing.vercel.app/" target="_blank" rel="noopener" class="proj-card__link">
-            <svg class="icon icon--sm"><use href="#icon-external"/></svg> Live site
-          </a>
-          <button class="preview-btn" onclick="window.openPreview('https://yswashing.vercel.app/','yswashing.vercel.app')" type="button">
-            <svg class="icon" style="width:12px;height:12px;"><use href="#icon-eye"/></svg> Preview
-          </button>
-        </div>
-      </article>
-
-      <!-- Portfolio v1 -->
-      <article class="proj-card reveal" data-delay="2">
-        <div class="proj-card__thumb" style="background:linear-gradient(135deg,#0a1a0d,#1c3a20);">
-          <span style="font-size:3rem;">🎮</span>
-        </div>
-        <div class="proj-card__body">
-          <h3 class="proj-card__title">Portfolio v1 — Minecraft Ed.</h3>
-          <p class="proj-card__desc">Runtime pixel textures via Canvas API, whack-a-creeper minigame, five switchable themes, no build tools.</p>
-          <div class="proj-card__tags">
-            <span class="tag"><svg class="icon" style="width:12px;height:12px;color:#F7DF1E;margin-right:4px;"><use href="#icon-javascript"/></svg>Vanilla JS</span>
-            <span class="tag">Canvas API</span>
-            <span class="tag"><svg class="icon" style="width:12px;height:12px;color:#1572B6;margin-right:4px;"><use href="#icon-css"/></svg>CSS</span>
-          </div>
-        </div>
-        <div class="proj-card__links">
-          <a href="https://haarshuu.vercel.app/" target="_blank" rel="noopener" class="proj-card__link">
-            <svg class="icon icon--sm"><use href="#icon-external"/></svg> Live site
-          </a>
-          <button class="preview-btn" onclick="window.openPreview('https://haarshuu.vercel.app/','haarshuu.vercel.app')" type="button">
-            <svg class="icon" style="width:12px;height:12px;"><use href="#icon-eye"/></svg> Preview
-          </button>
-        </div>
-      </article>
-
-      <!-- Baari -->
-      <article class="proj-card reveal" data-delay="3">
-        <div class="proj-card__thumb" style="background:linear-gradient(135deg,#050a1a,#0a1a40);">
-          <span style="font-size:3rem;">🏥</span>
-        </div>
-        <div class="proj-card__body">
-          <h3 class="proj-card__title">Baari — OPD Queue System</h3>
-          <p class="proj-card__desc">Full-stack hospital queue manager. Voice + manual kiosk, real-time tracker, staff board, and Chart.js crowd simulator.</p>
-          <div class="proj-card__tags">
-            <span class="tag"><svg class="icon" style="width:12px;height:12px;color:#009688;margin-right:4px;"><use href="#icon-fastapi"/></svg>FastAPI</span>
-            <span class="tag"><svg class="icon" style="width:12px;height:12px;color:#5BB8E8;margin-right:4px;"><use href="#icon-sqlite"/></svg>SQLite</span>
-            <span class="tag"><svg class="icon" style="width:12px;height:12px;color:#3776AB;margin-right:4px;"><use href="#icon-python"/></svg>Python</span>
-          </div>
-        </div>
-        <div class="proj-card__links">
-          <span class="proj-card__link" style="color:var(--c-mute2);pointer-events:none;cursor:default;">In development</span>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ── SKILLS ────────────────────────────────────────────────────── -->
+<!-- ── SKILLS (1.5 marks) ──────────────────────────────────────── -->
 <section class="section" id="skills" style="position:relative;z-index:1;">
   <div class="wrap">
     <p class="section__label reveal">What I use</p>
@@ -311,6 +322,17 @@
           <div class="skill-pill"><svg class="icon icon--lg"><use href="#icon-fastapi"/></svg>FastAPI</div>
         </div>
       </div>
+
+      <!-- Competitive Programming skill -->
+      <div class="reveal" data-delay="4">
+        <p style="font-family:var(--f-mono);font-size:11px;color:var(--c-mute2);margin-bottom:var(--s3);letter-spacing:.14em;text-transform:uppercase;">Competitive Programming</p>
+        <div class="skills__grid">
+          <div class="skill-pill"><span class="skill-pill__icon">⚡</span>Data Structures</div>
+          <div class="skill-pill"><span class="skill-pill__icon">🧮</span>Algorithms</div>
+          <div class="skill-pill"><span class="skill-pill__icon">🏆</span>Problem Solving</div>
+          <div class="skill-pill"><span class="skill-pill__icon">📐</span>Math & Logic</div>
+        </div>
+      </div>
     </div>
 
     <!-- ── Skill Challenges ── -->
@@ -337,10 +359,10 @@
         </div>
       </div>
 
-      <!-- MINECRAFT: Skill Trivia (shown in minecraft mode) -->
+      <!-- MINECRAFT: Python Trivia (shown in minecraft mode) -->
       <div class="mc-quiz-panel">
         <div class="mc-q-header">
-          <span>⚔ SKILLS TRIVIA</span>
+          <span>🐍 PYTHON TRIVIA</span>
           <span class="mc-q-score-label">XP: <b id="mc-q-score">0</b></span>
         </div>
         <div class="mc-q-progress-track"><div id="mc-q-progress"></div></div>
@@ -355,6 +377,470 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<!-- ── S&AI OPEN-SOURCE CONTRIBUTIONS (3 marks — highest weight) ──── -->
+<section class="section" id="opensource" style="position:relative;z-index:1;">
+  <div class="wrap">
+    <p class="section__label reveal">My contributions</p>
+    <h2 class="section__title reveal" data-delay="1">S&amp;AI Open-Source Contributions</h2>
+    <div class="section-divider reveal" data-delay="2"></div>
+
+    <div class="opensource-intro reveal" data-delay="2">
+      <p style="color:var(--c-mute);line-height:1.9;font-size:15px;max-width:65ch;">
+        Original C++ curriculum, test reproducibility, and documentation contributions completed for <strong style="color:var(--c-txt);">S-AI-Projects/cpp</strong>. All 10 submissions are recorded as pull requests on GitHub.
+      </p>
+      <a href="https://github.com/S-AI-Projects/cpp/pulls?q=is%3Apr+state%3Aopen&page=2" target="_blank" rel="noopener" class="btn btn--ghost opensource-all-btn">
+        <svg class="icon icon--sm"><use href="#icon-github"/></svg> View all PRs on GitHub ↗
+      </a>
+    </div>
+
+    <div class="opensource-grid">
+
+      <!-- PR #103 -->
+      <article class="contrib-card card reveal" data-delay="1">
+        <div class="contrib-card__header">
+          <span class="contrib-card__icon">🔀</span>
+          <div>
+            <h3 class="contrib-card__title">PR #103 — R20-T010: Explain the subtle contract cases in meetup</h3>
+            <p class="contrib-card__repo">
+              <svg class="icon icon--sm" style="color:var(--c-txt);"><use href="#icon-github"/></svg>
+              <span>S-AI-Projects/cpp · harshvar027</span>
+            </p>
+          </div>
+          <span class="contrib-card__status contrib-card__status--open">Open</span>
+        </div>
+        <p class="contrib-card__desc">Authored input/output walkthroughs, a decision table, and C++ representation &amp; unspecified behavior notes for <code>meetup</code> anchor <code>monteenth</code> cases, verified with 90 Catch2 tests.</p>
+        <div class="contrib-card__meta">
+          <span class="tag">C++</span>
+          <span class="tag">Contract Spec</span>
+          <span class="contrib-card__date">4 tasks done</span>
+        </div>
+        <a href="https://github.com/S-AI-Projects/cpp/pull/103" target="_blank" rel="noopener" class="contrib-card__link">
+          <svg class="icon icon--sm"><use href="#icon-external"/></svg> View PR #103
+        </a>
+      </article>
+
+      <!-- PR #101 -->
+      <article class="contrib-card card reveal" data-delay="1">
+        <div class="contrib-card__header">
+          <span class="contrib-card__icon">🔀</span>
+          <div>
+            <h3 class="contrib-card__title">PR #101 — R20-T009: Run high-scores without altering its learner files</h3>
+            <p class="contrib-card__repo">
+              <svg class="icon icon--sm" style="color:var(--c-txt);"><use href="#icon-github"/></svg>
+              <span>S-AI-Projects/cpp · harshvar027</span>
+            </p>
+          </div>
+          <span class="contrib-card__status contrib-card__status--open">Open</span>
+        </div>
+        <p class="contrib-card__desc">Configured isolated test execution for the <code>high-scores</code> exercise so reference verification runs cleanly without modifying learner source files.</p>
+        <div class="contrib-card__meta">
+          <span class="tag">C++</span>
+          <span class="tag">Testing</span>
+          <span class="contrib-card__date">4 tasks done</span>
+        </div>
+        <a href="https://github.com/S-AI-Projects/cpp/pull/101" target="_blank" rel="noopener" class="contrib-card__link">
+          <svg class="icon icon--sm"><use href="#icon-external"/></svg> View PR #101
+        </a>
+      </article>
+
+      <!-- PR #100 -->
+      <article class="contrib-card card reveal" data-delay="2">
+        <div class="contrib-card__header">
+          <span class="contrib-card__icon">🔀</span>
+          <div>
+            <h3 class="contrib-card__title">PR #100 — R20-T008: Map the maintained files for protein-translation</h3>
+            <p class="contrib-card__repo">
+              <svg class="icon icon--sm" style="color:var(--c-txt);"><use href="#icon-github"/></svg>
+              <span>S-AI-Projects/cpp · harshvar027</span>
+            </p>
+          </div>
+          <span class="contrib-card__status contrib-card__status--open">Open</span>
+        </div>
+        <p class="contrib-card__desc">Documented and mapped all maintained exercise, reference, and test configuration files for the <code>protein-translation</code> module.</p>
+        <div class="contrib-card__meta">
+          <span class="tag">C++</span>
+          <span class="tag">Docs</span>
+          <span class="contrib-card__date">4 tasks done</span>
+        </div>
+        <a href="https://github.com/S-AI-Projects/cpp/pull/100" target="_blank" rel="noopener" class="contrib-card__link">
+          <svg class="icon icon--sm"><use href="#icon-external"/></svg> View PR #100
+        </a>
+      </article>
+
+      <!-- PR #99 -->
+      <article class="contrib-card card reveal" data-delay="3">
+        <div class="contrib-card__header">
+          <span class="contrib-card__icon">🔀</span>
+          <div>
+            <h3 class="contrib-card__title">PR #99 — R20-T007: Add C++-specific guidance for nth-prime</h3>
+            <p class="contrib-card__repo">
+              <svg class="icon icon--sm" style="color:var(--c-txt);"><use href="#icon-github"/></svg>
+              <span>S-AI-Projects/cpp · harshvar027</span>
+            </p>
+          </div>
+          <span class="contrib-card__status contrib-card__status--open">Open</span>
+        </div>
+        <p class="contrib-card__desc">Authored idiomatic C++ hints, edge-case guidance, and complexity notes for learners solving <code>nth-prime</code>.</p>
+        <div class="contrib-card__meta">
+          <span class="tag">C++</span>
+          <span class="tag">Algorithms</span>
+          <span class="contrib-card__date">4 tasks done</span>
+        </div>
+        <a href="https://github.com/S-AI-Projects/cpp/pull/99" target="_blank" rel="noopener" class="contrib-card__link">
+          <svg class="icon icon--sm"><use href="#icon-external"/></svg> View PR #99
+        </a>
+      </article>
+
+      <!-- PR #98 -->
+      <article class="contrib-card card reveal" data-delay="1">
+        <div class="contrib-card__header">
+          <span class="contrib-card__icon">🔀</span>
+          <div>
+            <h3 class="contrib-card__title">PR #98 — R20-T006: Explain two approaches to resistor-color-duo in C++</h3>
+            <p class="contrib-card__repo">
+              <svg class="icon icon--sm" style="color:var(--c-txt);"><use href="#icon-github"/></svg>
+              <span>S-AI-Projects/cpp · harshvar027</span>
+            </p>
+          </div>
+          <span class="contrib-card__status contrib-card__status--open">Open</span>
+        </div>
+        <p class="contrib-card__desc">Compared two idiomatic C++ implementations for <code>resistor-color-duo</code>, highlighting lookup trade-offs and readability.</p>
+        <div class="contrib-card__meta">
+          <span class="tag">C++</span>
+          <span class="tag">Approaches</span>
+          <span class="contrib-card__date">4 tasks done</span>
+        </div>
+        <a href="https://github.com/S-AI-Projects/cpp/pull/98" target="_blank" rel="noopener" class="contrib-card__link">
+          <svg class="icon icon--sm"><use href="#icon-external"/></svg> View PR #98
+        </a>
+      </article>
+
+      <!-- PR #97 -->
+      <article class="contrib-card card reveal" data-delay="2">
+        <div class="contrib-card__header">
+          <span class="contrib-card__icon">🔀</span>
+          <div>
+            <h3 class="contrib-card__title">PR #97 — R20-T005: Measure the scaling of the matching-brackets reference</h3>
+            <p class="contrib-card__repo">
+              <svg class="icon icon--sm" style="color:var(--c-txt);"><use href="#icon-github"/></svg>
+              <span>S-AI-Projects/cpp · harshvar027</span>
+            </p>
+          </div>
+          <span class="contrib-card__status contrib-card__status--open">Open</span>
+        </div>
+        <p class="contrib-card__desc">Benchmarked and analyzed runtime scaling behavior of the stack-based <code>matching-brackets</code> reference solution across input sizes.</p>
+        <div class="contrib-card__meta">
+          <span class="tag">C++</span>
+          <span class="tag">Benchmarking</span>
+          <span class="contrib-card__date">4 tasks done</span>
+        </div>
+        <a href="https://github.com/S-AI-Projects/cpp/pull/97" target="_blank" rel="noopener" class="contrib-card__link">
+          <svg class="icon icon--sm"><use href="#icon-external"/></svg> View PR #97
+        </a>
+      </article>
+
+      <!-- PR #96 -->
+      <article class="contrib-card card reveal" data-delay="3">
+        <div class="contrib-card__header">
+          <span class="contrib-card__icon">🔀</span>
+          <div>
+            <h3 class="contrib-card__title">PR #96 — R20-T004: Clarify encode in the rail-fence-cipher reference</h3>
+            <p class="contrib-card__repo">
+              <svg class="icon icon--sm" style="color:var(--c-txt);"><use href="#icon-github"/></svg>
+              <span>S-AI-Projects/cpp · harshvar027</span>
+            </p>
+          </div>
+          <span class="contrib-card__status contrib-card__status--open">Open</span>
+        </div>
+        <p class="contrib-card__desc">Improved clarity and structure of the <code>encode</code> logic in the <code>rail-fence-cipher</code> C++ reference implementation.</p>
+        <div class="contrib-card__meta">
+          <span class="tag">C++</span>
+          <span class="tag">Refactoring</span>
+          <span class="contrib-card__date">4 tasks done</span>
+        </div>
+        <a href="https://github.com/S-AI-Projects/cpp/pull/96" target="_blank" rel="noopener" class="contrib-card__link">
+          <svg class="icon icon--sm"><use href="#icon-external"/></svg> View PR #96
+        </a>
+      </article>
+
+      <!-- PR #95 -->
+      <article class="contrib-card card reveal" data-delay="1">
+        <div class="contrib-card__header">
+          <span class="contrib-card__icon">🔀</span>
+          <div>
+            <h3 class="contrib-card__title">PR #95 — R20-T003: Find a test that distinguishes a wrong hello-world implementation</h3>
+            <p class="contrib-card__repo">
+              <svg class="icon icon--sm" style="color:var(--c-txt);"><use href="#icon-github"/></svg>
+              <span>S-AI-Projects/cpp · harshvar027</span>
+            </p>
+          </div>
+          <span class="contrib-card__status contrib-card__status--open">Open</span>
+        </div>
+        <p class="contrib-card__desc">Identified and documented a discriminating test case that catches subtle failures in faulty <code>hello-world</code> submissions.</p>
+        <div class="contrib-card__meta">
+          <span class="tag">C++</span>
+          <span class="tag">Unit Tests</span>
+          <span class="contrib-card__date">4 tasks done</span>
+        </div>
+        <a href="https://github.com/S-AI-Projects/cpp/pull/95" target="_blank" rel="noopener" class="contrib-card__link">
+          <svg class="icon icon--sm"><use href="#icon-external"/></svg> View PR #95
+        </a>
+      </article>
+
+      <!-- PR #94 -->
+      <article class="contrib-card card reveal" data-delay="2">
+        <div class="contrib-card__header">
+          <span class="contrib-card__icon">🔀</span>
+          <div>
+            <h3 class="contrib-card__title">PR #94 — R20-T002: Make the leap test-generation path reproducible</h3>
+            <p class="contrib-card__repo">
+              <svg class="icon icon--sm" style="color:var(--c-txt);"><use href="#icon-github"/></svg>
+              <span>S-AI-Projects/cpp · harshvar027</span>
+            </p>
+          </div>
+          <span class="contrib-card__status contrib-card__status--open">Open</span>
+        </div>
+        <p class="contrib-card__desc">Standardized the test-generation workflow for the <code>leap</code> exercise so contributors get deterministic, reproducible test output.</p>
+        <div class="contrib-card__meta">
+          <span class="tag">C++</span>
+          <span class="tag">Tooling</span>
+          <span class="contrib-card__date">3 tasks done</span>
+        </div>
+        <a href="https://github.com/S-AI-Projects/cpp/pull/94" target="_blank" rel="noopener" class="contrib-card__link">
+          <svg class="icon icon--sm"><use href="#icon-external"/></svg> View PR #94
+        </a>
+      </article>
+
+      <!-- PR #93 -->
+      <article class="contrib-card card reveal" data-delay="3">
+        <div class="contrib-card__header">
+          <span class="contrib-card__icon">🔀</span>
+          <div>
+            <h3 class="contrib-card__title">PR #93 — R20-T001: Explain canonical-case decisions for largest-series-product</h3>
+            <p class="contrib-card__repo">
+              <svg class="icon icon--sm" style="color:var(--c-txt);"><use href="#icon-github"/></svg>
+              <span>S-AI-Projects/cpp · harshvar027</span>
+            </p>
+          </div>
+          <span class="contrib-card__status contrib-card__status--open">Open</span>
+        </div>
+        <p class="contrib-card__desc">Explained canonical test-case inclusion and edge-case design decisions for the C++ <code>largest-series-product</code> exercise.</p>
+        <div class="contrib-card__meta">
+          <span class="tag">C++</span>
+          <span class="tag">Spec Design</span>
+          <span class="contrib-card__date">4 tasks done</span>
+        </div>
+        <a href="https://github.com/S-AI-Projects/cpp/pull/93" target="_blank" rel="noopener" class="contrib-card__link">
+          <svg class="icon icon--sm"><use href="#icon-external"/></svg> View PR #93
+        </a>
+      </article>
+
+    </div>
+
+    <!-- GitHub contribution stats -->
+    <div class="contrib-stats reveal" data-delay="3">
+      <div class="contrib-stat">
+        <div class="contrib-stat__num">10</div>
+        <div class="contrib-stat__label">Pull Requests (#93–#101, #103)</div>
+      </div>
+      <div class="contrib-stat">
+        <div class="contrib-stat__num">39</div>
+        <div class="contrib-stat__label">Checklist Tasks Done</div>
+      </div>
+      <div class="contrib-stat">
+        <div class="contrib-stat__num">C++</div>
+        <div class="contrib-stat__label">S-AI-Projects/cpp</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS (2.5 marks) ──────────────────────────────────────── -->
+<section class="section" id="projects" style="position:relative;z-index:1;">
+  <div class="wrap">
+    <p class="section__label reveal">What I've built</p>
+    <h2 class="section__title reveal" data-delay="1">Projects</h2>
+    <div class="section-divider reveal" data-delay="2"></div>
+    <div class="projects__grid">
+
+      <!-- Savorah -->
+      <article class="proj-card reveal" data-delay="1">
+        <div class="proj-card__thumb" style="background:linear-gradient(135deg,#05140d,#0b2b1c);">
+          <img class="proj-card__img" src="assets/images/savorah-preview.jpg" alt="Savorah personal finance platform preview" loading="lazy">
+        </div>
+        <div class="proj-card__body">
+          <h3 class="proj-card__title">Savorah</h3>
+          <p class="proj-card__desc">Adaptive personal finance platform for students, professionals, families, and seniors — with SMS, receipt, and statement import plus an AI coach grounded in real ₹ numbers.</p>
+          <div class="proj-card__tags">
+            <span class="tag">FinTech</span>
+            <span class="tag">AI Coach</span>
+            <span class="tag"><svg class="icon" style="width:12px;height:12px;color:#61DAFB;margin-right:4px;"><use href="#icon-react"/></svg>Full-Stack</span>
+          </div>
+        </div>
+        <div class="proj-card__links">
+          <a href="https://overview.savorah.in/" target="_blank" rel="noopener" class="proj-card__link">
+            <svg class="icon icon--sm"><use href="#icon-external"/></svg> Live site
+          </a>
+          <button class="preview-btn" onclick="window.openPreview('https://overview.savorah.in/','overview.savorah.in','assets/images/savorah-preview.jpg')" type="button">
+            <svg class="icon" style="width:12px;height:12px;"><use href="#icon-eye"/></svg> Preview
+          </button>
+        </div>
+      </article>
+
+      <!-- YS Washing -->
+      <article class="proj-card reveal" data-delay="2">
+        <div class="proj-card__thumb" style="background:linear-gradient(135deg,#0d1b0a,#1a4020);">
+          <img class="proj-card__img" src="assets/images/yswashing-preview.jpg" alt="YS Washing hostel laundry app preview" loading="lazy">
+        </div>
+        <div class="proj-card__body">
+          <h3 class="proj-card__title">YS Washing App</h3>
+          <p class="proj-card__desc">Hostel laundry tracker for Your Space 1 — Google sign-in, 3 floors, live machine timers, and instant status updates.</p>
+          <div class="proj-card__tags">
+            <span class="tag"><svg class="icon" style="width:12px;height:12px;color:#61DAFB;margin-right:4px;"><use href="#icon-react"/></svg>React</span>
+            <span class="tag"><svg class="icon" style="width:12px;height:12px;margin-right:4px;"><use href="#icon-vercel"/></svg>Vercel</span>
+            <span class="tag">UX</span>
+          </div>
+        </div>
+        <div class="proj-card__links">
+          <a href="https://yswashing.vercel.app/" target="_blank" rel="noopener" class="proj-card__link">
+            <svg class="icon icon--sm"><use href="#icon-external"/></svg> Live site
+          </a>
+          <button class="preview-btn" onclick="window.openPreview('https://yswashing.vercel.app/','yswashing.vercel.app','assets/images/yswashing-preview.jpg')" type="button">
+            <svg class="icon" style="width:12px;height:12px;"><use href="#icon-eye"/></svg> Preview
+          </button>
+        </div>
+      </article>
+
+      <!-- Portfolio v1 -->
+      <article class="proj-card reveal" data-delay="3">
+        <div class="proj-card__thumb" style="background:linear-gradient(135deg,#090612,#1c1230);">
+          <img class="proj-card__img" src="assets/images/portfolio-preview.jpg" alt="Harshvardhan 3D Portfolio website preview" loading="lazy">
+        </div>
+        <div class="proj-card__body">
+          <h3 class="proj-card__title">Portfolio — 3D &amp; Interactive Ed.</h3>
+          <p class="proj-card__desc">Interactive 3D character portfolio featuring music selector, resume view, custom visual theme, and smooth micro-interactions.</p>
+          <div class="proj-card__tags">
+            <span class="tag"><svg class="icon" style="width:12px;height:12px;color:#F7DF1E;margin-right:4px;"><use href="#icon-javascript"/></svg>Vanilla JS</span>
+            <span class="tag">3D UI</span>
+            <span class="tag"><svg class="icon" style="width:12px;height:12px;color:#1572B6;margin-right:4px;"><use href="#icon-css"/></svg>CSS</span>
+          </div>
+        </div>
+        <div class="proj-card__links">
+          <a href="https://haarshuu.vercel.app/" target="_blank" rel="noopener" class="proj-card__link">
+            <svg class="icon icon--sm"><use href="#icon-external"/></svg> Live site
+          </a>
+          <button class="preview-btn" onclick="window.openPreview('https://haarshuu.vercel.app/','haarshuu.vercel.app','assets/images/portfolio-preview.jpg')" type="button">
+            <svg class="icon" style="width:12px;height:12px;"><use href="#icon-eye"/></svg> Preview
+          </button>
+        </div>
+      </article>
+
+      <!-- Baari -->
+      <article class="proj-card reveal" data-delay="4">
+        <div class="proj-card__thumb" style="background:linear-gradient(135deg,#050a1a,#0a1a40);">
+          <img class="proj-card__img" src="assets/images/baari-preview.jpg" alt="Baari OPD Queue System preview" loading="lazy">
+        </div>
+        <div class="proj-card__body">
+          <h3 class="proj-card__title">Baari — OPD Queue System</h3>
+          <p class="proj-card__desc">Full-stack hospital queue manager. Voice + manual kiosk, real-time tracker, staff board, and Chart.js crowd simulator.</p>
+          <div class="proj-card__tags">
+            <span class="tag"><svg class="icon" style="width:12px;height:12px;color:#009688;margin-right:4px;"><use href="#icon-fastapi"/></svg>FastAPI</span>
+            <span class="tag"><svg class="icon" style="width:12px;height:12px;color:#5BB8E8;margin-right:4px;"><use href="#icon-sqlite"/></svg>SQLite</span>
+            <span class="tag"><svg class="icon" style="width:12px;height:12px;color:#3776AB;margin-right:4px;"><use href="#icon-python"/></svg>Python</span>
+          </div>
+        </div>
+        <div class="proj-card__links">
+          <span class="proj-card__link" style="color:var(--c-mute2);pointer-events:none;cursor:default;">In development</span>
+          <button class="preview-btn" onclick="window.openPreview('','baari · opd queue system','assets/images/baari-preview.jpg')" type="button">
+            <svg class="icon" style="width:12px;height:12px;"><use href="#icon-eye"/></svg> Preview
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── EDUCATION & ACHIEVEMENTS (1 mark) ───────────────────────── -->
+<section class="section" id="education" style="position:relative;z-index:1;">
+  <div class="wrap">
+    <p class="section__label reveal">My journey</p>
+    <h2 class="section__title reveal" data-delay="1">Education &amp; Achievements</h2>
+    <div class="section-divider reveal" data-delay="2"></div>
+
+    <div class="education-grid">
+      <!-- Education Timeline -->
+      <div class="edu-timeline">
+        <div class="edu-card card reveal" data-delay="2">
+          <div class="edu-card__accent"></div>
+          <div class="edu-card__content">
+            <span class="edu-card__year">2024 — Present</span>
+            <h3 class="edu-card__title">B.Tech Computer Science &amp; AI</h3>
+            <p class="edu-card__institution">🎓 Newton School of Technology, Pune</p>
+            <p class="edu-card__desc">Batch: Hopper · Compiler. Focusing on systems programming (C++ &amp; Rust), data structures, algorithms, full-stack web apps, and competitive programming.</p>
+          </div>
+        </div>
+
+        <div class="edu-card card reveal" data-delay="3">
+          <div class="edu-card__accent"></div>
+          <div class="edu-card__content">
+            <span class="edu-card__year">2022 — 2024</span>
+            <h3 class="edu-card__title">Senior Secondary (12th)</h3>
+            <p class="edu-card__institution">📚 Kendriya Vidyalaya RHE, Pune</p>
+            <p class="edu-card__desc">Completed CBSE Class 12 in Pune with focus on Physics, Chemistry, Mathematics, and Computer Science.</p>
+          </div>
+        </div>
+
+        <div class="edu-card card reveal" data-delay="4">
+          <div class="edu-card__accent"></div>
+          <div class="edu-card__content">
+            <span class="edu-card__year">2020 — 2022</span>
+            <h3 class="edu-card__title">Secondary School (10th)</h3>
+            <p class="edu-card__institution">📚 Kendriya Vidyalaya RHE, Pune</p>
+            <p class="edu-card__desc">Completed CBSE Class 10 in Pune with a strong foundation in Mathematics and Science.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Achievements -->
+      <div class="achievements-panel">
+        <h3 class="achievements-panel__title reveal" data-delay="2">🏆 Achievements</h3>
+        
+        <div class="achievement-item card reveal" data-delay="3">
+          <span class="achievement-item__icon">⚔️</span>
+          <div>
+            <p class="achievement-item__title">Competitive Programming</p>
+            <p class="achievement-item__desc">Active problem solver on Codeforces, LeetCode, and CodeChef. Solved numerous algorithmic challenges.</p>
+          </div>
+        </div>
+
+        <div class="achievement-item card reveal" data-delay="4">
+          <span class="achievement-item__icon">🚀</span>
+          <div>
+            <p class="achievement-item__title">Full-Stack Projects</p>
+            <p class="achievement-item__desc">Built and shipped 4+ web applications including Savorah, YS Washing App, 3D Portfolio, and Baari OPD Queue System.</p>
+          </div>
+        </div>
+
+        <div class="achievement-item card reveal" data-delay="5">
+          <span class="achievement-item__icon">🎮</span>
+          <div>
+            <p class="achievement-item__title">Creative Frontend &amp; 3D Web</p>
+            <p class="achievement-item__desc">Built a Minecraft-themed 3D portfolio with procedural Canvas textures, CSS 3D Steve &amp; voxel blocks, and browser mini-games — zero build tools.</p>
+          </div>
+        </div>
+
+        <div class="achievement-item card reveal" data-delay="5">
+          <span class="achievement-item__icon">💻</span>
+          <div>
+            <p class="achievement-item__title">S&amp;AI Open-Source Contributor</p>
+            <p class="achievement-item__desc">Submitted 10 structured pull requests (#93–#101, #103) to S-AI-Projects/cpp covering C++ test isolation, scaling benchmarks, contract specs, and learner guidance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -398,31 +884,45 @@
     <!-- ══ TERMINAL GAMES ══ -->
     <div id="term-games" class="games-grid" style="display:none;">
 
-      <!-- Hacker Typer -->
+      <!-- Terminal Snake -->
       <div class="game-card reveal" data-delay="1">
-        <h3 class="game-title">Hacker Typer</h3>
-        <p class="game-hud">Type anything on your keyboard → fill the terminal. Reach 100% to complete the hack.</p>
-        <div class="hack-progress-track"><div id="hacker-bar"></div></div>
-        <div class="hacker-terminal">
-          <pre id="hacker-output"></pre>
-          <p id="hacker-status"></p>
+        <h3 class="game-title">snake.sh</h3>
+        <p class="game-hud">
+          Eat <b>$</b> packets &amp; gold <b>★</b> bonuses. Arrows / WASD or D-Pad.<br>
+          Score <b id="snake-score">0</b> · Best <b id="snake-best">0</b> · Len <b id="snake-len">3</b>
+        </p>
+        <div class="term-canvas-wrap">
+          <canvas id="snake-canvas" width="360" height="220"></canvas>
         </div>
-        <button class="game-btn" id="hacker-reset" type="button">↺ Reset</button>
+        <div class="term-controls-row">
+          <button class="game-btn" id="snake-go" type="button">▶ Run snake.sh</button>
+          <div class="snake-dpad" aria-label="Snake directional controls">
+            <button class="dpad-btn" data-dir="up" type="button" aria-label="Up">▲</button>
+            <div class="snake-dpad__mid">
+              <button class="dpad-btn" data-dir="left" type="button" aria-label="Left">◀</button>
+              <button class="dpad-btn" data-dir="down" type="button" aria-label="Down">▼</button>
+              <button class="dpad-btn" data-dir="right" type="button" aria-label="Right">▶</button>
+            </div>
+          </div>
+        </div>
+        <p class="game-hud" id="snake-msg" style="margin-top:10px;margin-bottom:0;" aria-live="polite">Ready. Press Run to start.</p>
       </div>
 
-      <!-- Matrix Zap -->
+      <!-- Firewall Breaker -->
       <div class="game-card reveal" data-delay="2">
-        <h3 class="game-title">Matrix Zap</h3>
+        <h3 class="game-title">firewall.sh</h3>
         <p class="game-hud">
-          Click the falling characters to intercept them. 30 seconds.<br>
-          Zapped <b id="zap-score">0</b> · Time <b id="zap-time">30</b> · Best <b id="zap-best">0</b>
+          Move paddle with mouse, touch, or A/D to smash firewall nodes.<br>
+          Score <b id="fw-score">0</b> · Lives <b id="fw-lives">3</b> · Lvl <b id="fw-lvl">1</b> · Best <b id="fw-best">0</b>
         </p>
-        <div class="zap-wrap">
-          <canvas id="zap-canvas"></canvas>
-          <p class="zap-click-hint">[ click the falling characters ]</p>
+        <div class="term-canvas-wrap term-canvas-wrap--paddle">
+          <canvas id="fw-canvas" width="360" height="220"></canvas>
         </div>
-        <button class="game-btn" id="zap-go" type="button">▶ Start</button>
-        <p class="game-hud" id="zap-msg" style="margin-top:10px;" aria-live="polite"></p>
+        <div class="term-controls-row">
+          <button class="game-btn" id="fw-go" type="button">▶ Breach Firewall</button>
+          <span class="game-hud" style="margin:0;">Combo multiplier on streaks</span>
+        </div>
+        <p class="game-hud" id="fw-msg" style="margin-top:10px;margin-bottom:0;" aria-live="polite">Ready. Press Breach Firewall to launch.</p>
       </div>
 
     </div><!-- /term-games -->
@@ -457,6 +957,10 @@
     <div class="section-divider reveal" data-delay="2"></div>
     <div class="contact__grid">
       <div style="display:grid;gap:var(--s3);">
+        <a href="mailto:harshvar027@gmail.com" class="contact-link reveal" data-delay="1">
+          <span class="contact-link__icon" style="font-size:2.1rem;">✉️</span>
+          <div><p class="contact-link__name">Email</p><p class="contact-link__handle">harshvar027@gmail.com</p></div>
+        </a>
         <a href="https://github.com/harshvar027" target="_blank" rel="noopener" class="contact-link reveal" data-delay="2">
           <span class="contact-link__icon"><svg class="icon icon--xl" style="color:var(--c-txt);"><use href="#icon-github"/></svg></span>
           <div><p class="contact-link__name">GitHub</p><p class="contact-link__handle">harshvar027</p></div>
@@ -466,11 +970,11 @@
           <div><p class="contact-link__name">Instagram</p><p class="contact-link__handle">hxrshuxnnoyed</p></div>
         </a>
         <div class="contact-link reveal" data-delay="4">
-          <span class="contact-link__icon" style="font-size:2.2rem;">📍</span>
-          <div><p class="contact-link__name">Location</p><p class="contact-link__handle">Jaipur, Rajasthan, India</p></div>
+          <span class="contact-link__icon" style="font-size:2.1rem;">📍</span>
+          <div><p class="contact-link__name">Location</p><p class="contact-link__handle">Jaipur · Studying in Pune, India</p></div>
         </div>
         <div class="contact-link reveal" data-delay="5">
-          <span class="contact-link__icon" style="font-size:2.2rem;">🎯</span>
+          <span class="contact-link__icon" style="font-size:2.1rem;">🎯</span>
           <div><p class="contact-link__name">Open to</p><p class="contact-link__handle">Internships · Collabs · Frontend roles</p></div>
         </div>
       </div>
@@ -516,12 +1020,12 @@
 
 <!-- Scripts -->
 <script src="js/themes.js"></script>
-<script src="js/preview.js"></script>
+<script src="js/preview.js?v=2"></script>
 <script src="js/main.js"              defer></script>
 <script src="js/typewriter.js"        defer></script>
 <script src="js/codewin.js"           defer></script>
-<script src="js/games.js"             defer></script>
-<script src="js/skills-challenge.js"  defer></script>
+<script src="js/games.js?v=2"             defer></script>
+<script src="js/skills-challenge.js?v=2"  defer></script>
 <script src="js/contact.js"           defer></script>
 </body>
 </html>

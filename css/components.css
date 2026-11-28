@@ -575,6 +575,7 @@
   .contact__grid  { grid-template-columns: 1fr; }
   .projects__grid { grid-template-columns: 1fr; }
   .contact__form  { padding: var(--s4); }
+  .about-grid     { grid-template-columns: 1fr !important; }
 }
 @media (max-width: 520px) {
   .skills__grid { grid-template-columns: repeat(3, 1fr); }

@@ -135,78 +135,56 @@ body[data-theme="terminal"] .game-btn:hover { background: #39ff14; color: #000; 
   gap: 3px; font: 9px var(--px); color: #fff; text-shadow: 1px 1px #000;
 }
 
-/* ── Hacker Typer ── */
-.hacker-terminal {
-  background: #020b05;
-  border: 1px solid #39ff1444;
-  border-radius: 0;
-  padding: 14px;
-  margin-bottom: var(--s3);
+/* ── Terminal Arcade Canvases & D-Pad ── */
+.term-canvas-wrap {
   position: relative;
-}
-.hacker-terminal::before {
-  content: "SYSTEM TERMINAL v2.1 // CLASSIFIED";
-  display: block;
-  font: 10px var(--f-mono);
-  color: #39ff1488;
-  border-bottom: 1px solid #39ff1433;
-  padding-bottom: 8px; margin-bottom: 10px;
-  letter-spacing: .08em;
-}
-#hacker-output {
-  font: 12px/1.7 var(--f-mono);
-  color: #39ff14;
-  text-shadow: 0 0 6px #39ff1455;
-  height: 180px;
-  overflow-y: auto;
-  white-space: pre-wrap;
-  word-break: break-all;
-  scrollbar-width: thin;
-  scrollbar-color: #39ff1433 transparent;
-}
-#hacker-status {
-  font: 11px var(--f-mono);
-  color: #39ff1499;
-  margin-top: 8px;
-  min-height: 1.4em;
-  letter-spacing: .04em;
-}
-.hack-progress-track {
-  height: 4px;
-  background: #0a1a0a;
-  border: 1px solid #39ff1433;
-  margin-bottom: 10px;
+  margin-bottom: var(--s3);
+  border: 1px solid #39ff1444;
+  background: #020b05;
   overflow: hidden;
 }
-#hacker-bar {
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg, #39ff14, #ffe14d);
-  box-shadow: 0 0 8px #39ff14;
-  transition: width .1s;
-}
-
-/* ── Matrix Zap ── */
-.zap-wrap {
-  position: relative;
-  margin-bottom: var(--s3);
-  cursor: crosshair;
-  border: 1px solid #39ff1444;
-}
-#zap-canvas {
+.term-canvas-wrap--paddle { cursor: ew-resize; touch-action: none; }
+#snake-canvas,
+#fw-canvas {
   display: block;
   width: 100%;
-  height: 200px;
+  height: auto;
+  aspect-ratio: 360 / 220;
   background: #020b05;
 }
-.zap-click-hint {
-  position: absolute;
-  top: 50%; left: 50%; transform: translate(-50%,-50%);
-  font: 11px var(--f-mono);
-  color: #39ff1466;
-  pointer-events: none;
-  text-align: center;
-  letter-spacing: .06em;
+.term-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.snake-dpad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.snake-dpad__mid {
+  display: flex;
+  gap: 4px;
+}
+.dpad-btn {
+  width: 34px;
+  height: 30px;
+  background: rgba(5, 35, 12, 0.9);
+  border: 1px solid #39ff1466;
+  color: #39ff14;
+  font-size: 12px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.1s, color 0.1s;
+}
+.dpad-btn:hover,
+.dpad-btn:active {
+  background: #39ff14;
+  color: #000;
 }
 
 /* ── Responsive ── */

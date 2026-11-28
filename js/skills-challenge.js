@@ -1,7 +1,7 @@
 /**
  * skills-challenge.js
  * Terminal mode: fake zsh tasks (type the right command).
- * Minecraft mode: MC trivia quiz on skills.
+ * Minecraft mode: easy Python-only quiz.
  */
 (function () {
   /* ─── TERMINAL: ZSH Challenge ──────────────────────────────── */
@@ -20,7 +20,6 @@
 
   var tIdx = 0, tScore = 0, tTotal = TERM_TASKS.length;
   var tInput = document.getElementById("zsh-input");
-  var tPrompt = document.getElementById("zsh-prompt");
   var tFeedback = document.getElementById("zsh-feedback");
   var tScore$ = document.getElementById("zsh-score");
   var tTask$ = document.getElementById("zsh-task");
@@ -72,47 +71,57 @@
     loadTask();
   };
 
-  /* ─── MINECRAFT: Skill Trivia ──────────────────────────────── */
+  /* ─── MINECRAFT: Easy Python Quiz ──────────────────────────── */
   var MC_QUIZ = [
     {
-      q: "You want to add click animation to a button. Which CSS property do you use?",
-      opts: ["transform: scale()", "display: flex", "margin: auto", "opacity: 0"],
-      ans: 0, skill: "CSS3"
+      q: "Which function displays text on the screen in Python?",
+      opts: ["print()", "echo()", "show()", "write()"],
+      ans: 0, skill: "Python · Basics"
     },
     {
-      q: "Which React hook lets you run code after the component renders?",
-      opts: ["useState", "useEffect", "useRef", "useCallback"],
-      ans: 1, skill: "React"
+      q: "How do you write a single-line comment in Python?",
+      opts: ["// comment", "# comment", "/* comment */", "-- comment"],
+      ans: 1, skill: "Python · Syntax"
     },
     {
-      q: "In Python, which keyword starts a function definition?",
-      opts: ["func", "function", "def", "fn"],
-      ans: 2, skill: "Python"
+      q: "Which keyword is used to define a function in Python?",
+      opts: ["function", "func", "def", "fn"],
+      ans: 2, skill: "Python · Functions"
     },
     {
-      q: "What does `git stash` do?",
-      opts: ["Deletes commits", "Saves uncommitted changes temporarily", "Pushes to remote", "Creates a branch"],
-      ans: 1, skill: "Git"
+      q: "Which brackets are used to create a Python list?",
+      opts: ["[1, 2, 3]", "{1, 2, 3}", "<1, 2, 3>", "\"1, 2, 3\""],
+      ans: 0, skill: "Python · Lists"
     },
     {
-      q: "In C++, which container gives O(1) average lookup?",
-      opts: ["vector", "list", "unordered_map", "set"],
-      ans: 2, skill: "C++"
+      q: "What does len(\"Python\") return?",
+      opts: ["5", "6", "7", "Error"],
+      ans: 1, skill: "Python · Strings"
     },
     {
-      q: "What does `docker ps` show?",
-      opts: ["Running containers", "All images", "Port bindings", "Volumes"],
-      ans: 0, skill: "Docker"
+      q: "What is the output of print(2 + 3 * 2) in Python?",
+      opts: ["10", "12", "8", "7"],
+      ans: 2, skill: "Python · Math"
     },
     {
-      q: "In Tailwind, which class centers items horizontally in a flex container?",
-      opts: ["items-center", "justify-center", "flex-center", "place-center"],
-      ans: 1, skill: "Tailwind"
+      q: "Which data type holds True or False in Python?",
+      opts: ["int", "str", "bool", "float"],
+      ans: 2, skill: "Python · Types"
     },
     {
-      q: "In JavaScript, `===` checks…",
-      opts: ["Value only", "Type only", "Value AND type", "Reference"],
-      ans: 2, skill: "JavaScript"
+      q: "What does \"hello\".upper() return?",
+      opts: ["\"HELLO\"", "\"Hello\"", "\"hello\"", "Error"],
+      ans: 0, skill: "Python · Strings"
+    },
+    {
+      q: "Which keyword loops through items in a Python list?",
+      opts: ["loop", "for", "repeat", "each"],
+      ans: 1, skill: "Python · Loops"
+    },
+    {
+      q: "How do you convert \"10\" into an integer in Python?",
+      opts: ["str(\"10\")", "num(\"10\")", "int(\"10\")", "list(\"10\")"],
+      ans: 2, skill: "Python · Casting"
     },
   ];
 
@@ -128,17 +137,18 @@
   function loadQ() {
     if (!qText) return;
     if (qIdx >= MC_QUIZ.length) {
-      qText.textContent = "Quest complete! You answered " + qScore + "/" + MC_QUIZ.length + " correctly.";
+      qText.textContent = "Python Quest complete! You scored " + qScore + "/" + MC_QUIZ.length + " XP.";
       if (qOpts) qOpts.innerHTML = "";
-      if (qFb)   qFb.textContent = "";
-      if (qSkill) qSkill.textContent = "";
+      if (qFb)   qFb.textContent = qScore >= 8 ? "🏆 Python Master!" : "👍 Nice job! Click Restart to play again.";
+      if (qSkill) qSkill.textContent = "Python · Complete";
       if (qNext)  qNext.style.display = "none";
       if (qProg)  qProg.style.width = "100%";
+      if (window._h && qScore >= 7) window._h.ach("pyquiz", "Pythonista", "Scored " + qScore + "/10 on the Python quiz!");
       return;
     }
     var q = MC_QUIZ[qIdx];
-    if (qText)  qText.textContent = q.q;
-    if (qSkill) qSkill.textContent = "Skill: " + q.skill;
+    if (qText)  qText.textContent = "Q" + (qIdx + 1) + ". " + q.q;
+    if (qSkill) qSkill.textContent = q.skill;
     if (qFb)    { qFb.textContent = ""; qFb.className = "mc-q-fb"; }
     if (qNext)  qNext.style.display = "none";
     if (qProg)  qProg.style.width = (qIdx / MC_QUIZ.length * 100) + "%";
@@ -159,9 +169,11 @@
           if (correct) {
             qScore++;
             if (qSc) qSc.textContent = qScore;
-            if (qFb) { qFb.textContent = "✓ Correct! +1 XP"; qFb.className = "mc-q-fb ok"; }
+            if (qFb) { qFb.textContent = "✓ Correct! +1 Python XP"; qFb.className = "mc-q-fb ok"; }
+            if (window._h) window._h.beep(660, 0.08, "square");
           } else {
-            if (qFb) { qFb.textContent = "✗ Wrong — the answer was: " + q.opts[q.ans]; qFb.className = "mc-q-fb err"; }
+            if (qFb) { qFb.textContent = "✗ Answer: " + q.opts[q.ans]; qFb.className = "mc-q-fb err"; }
+            if (window._h) window._h.beep(200, 0.12, "square");
           }
           if (qNext) qNext.style.display = "";
         };
@@ -176,5 +188,4 @@
 
   var qReset = document.getElementById("mc-q-reset");
   if (qReset) qReset.onclick = function () { qIdx = 0; qScore = 0; if (qSc) qSc.textContent = 0; loadQ(); };
-
 })();

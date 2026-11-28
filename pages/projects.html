@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/themes.css">
   <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/upgrades.css">
+  <link rel="stylesheet" href="../css/steve3d.css">
   <style>#svg-sprite{position:absolute;width:0;height:0;overflow:hidden}</style>
 </head>
 <body>
@@ -44,10 +46,12 @@
 <nav class="nav scrolled" aria-label="Main navigation">
   <a href="../index.html" class="nav__logo">hsh<span>.</span>dev</a>
   <ul class="nav__links" role="list">
-    <li><a href="../index.html#about"   class="nav__link">About</a></li>
-    <li><a href="projects.html"         class="nav__link active">Projects</a></li>
-    <li><a href="../index.html#skills"  class="nav__link">Skills</a></li>
-    <li><a href="contact.html"          class="nav__link">Contact</a></li>
+    <li><a href="../index.html#about"      class="nav__link">About</a></li>
+    <li><a href="../index.html#skills"     class="nav__link">Skills</a></li>
+    <li><a href="../index.html#opensource" class="nav__link">Open Source</a></li>
+    <li><a href="projects.html"            class="nav__link active">Projects</a></li>
+    <li><a href="../index.html#education"  class="nav__link">Education</a></li>
+    <li><a href="contact.html"             class="nav__link">Contact</a></li>
     <li><a href="https://github.com/harshvar027" target="_blank" rel="noopener" class="nav__cta">
       <svg class="icon icon--sm" style="margin-right:4px;"><use href="#icon-github"/></svg>GitHub
     </a></li>
@@ -74,11 +78,36 @@
 
     <div class="projects__grid" id="projects-grid">
 
-      <article class="proj-card reveal" data-delay="1" data-cat="frontend">
-        <div class="proj-card__thumb" style="background:linear-gradient(135deg,#0d1b0a,#1a4020);">🧺</div>
+      <article class="proj-card reveal" data-delay="1" data-cat="fullstack frontend">
+        <div class="proj-card__thumb" style="background:linear-gradient(135deg,#05140d,#0b2b1c);">
+          <img class="proj-card__img" src="../assets/images/savorah-preview.jpg" alt="Savorah personal finance platform preview" loading="lazy">
+        </div>
+        <div class="proj-card__body">
+          <h2 class="proj-card__title">Savorah</h2>
+          <p class="proj-card__desc">Adaptive personal finance platform with SMS, receipt, and statement import plus an AI coach grounded in real ₹ numbers.</p>
+          <div class="proj-card__tags">
+            <span class="tag">FinTech</span>
+            <span class="tag">AI Coach</span>
+            <span class="tag"><svg class="icon" style="width:11px;height:11px;color:#61DAFB;margin-right:3px;"><use href="#icon-react"/></svg>Full-Stack</span>
+          </div>
+        </div>
+        <div class="proj-card__links">
+          <a href="https://overview.savorah.in/" target="_blank" rel="noopener" class="proj-card__link">
+            <svg class="icon icon--sm"><use href="#icon-external"/></svg> Live
+          </a>
+          <button class="preview-btn" onclick="window.openPreview('https://overview.savorah.in/','overview.savorah.in','../assets/images/savorah-preview.jpg')" type="button">
+            <svg class="icon" style="width:11px;height:11px;"><use href="#icon-eye"/></svg> Preview
+          </button>
+        </div>
+      </article>
+
+      <article class="proj-card reveal" data-delay="2" data-cat="frontend">
+        <div class="proj-card__thumb" style="background:linear-gradient(135deg,#0d1b0a,#1a4020);">
+          <img class="proj-card__img" src="../assets/images/yswashing-preview.jpg" alt="YS Washing hostel laundry app preview" loading="lazy">
+        </div>
         <div class="proj-card__body">
           <h2 class="proj-card__title">YS Washing App</h2>
-          <p class="proj-card__desc">Laundry management for my hostel — order placement, live status tracking, staff dashboard.</p>
+          <p class="proj-card__desc">Hostel laundry tracker for Your Space 1 — Google sign-in, 3 floors, live machine timers, and staff dashboard.</p>
           <div class="proj-card__tags">
             <span class="tag"><svg class="icon" style="width:11px;height:11px;color:#61DAFB;margin-right:3px;"><use href="#icon-react"/></svg>React</span>
             <span class="tag"><svg class="icon" style="width:11px;height:11px;margin-right:3px;"><use href="#icon-vercel"/></svg>Vercel</span>
@@ -89,20 +118,22 @@
           <a href="https://yswashing.vercel.app/" target="_blank" rel="noopener" class="proj-card__link">
             <svg class="icon icon--sm"><use href="#icon-external"/></svg> Live
           </a>
-          <button class="preview-btn" onclick="window.openPreview('https://yswashing.vercel.app/','yswashing.vercel.app')" type="button">
+          <button class="preview-btn" onclick="window.openPreview('https://yswashing.vercel.app/','yswashing.vercel.app','../assets/images/yswashing-preview.jpg')" type="button">
             <svg class="icon" style="width:11px;height:11px;"><use href="#icon-eye"/></svg> Preview
           </button>
         </div>
       </article>
 
-      <article class="proj-card reveal" data-delay="2" data-cat="frontend fun">
-        <div class="proj-card__thumb" style="background:linear-gradient(135deg,#0a1a0d,#1c3a20);">🎮</div>
+      <article class="proj-card reveal" data-delay="3" data-cat="frontend fun">
+        <div class="proj-card__thumb" style="background:linear-gradient(135deg,#090612,#1c1230);">
+          <img class="proj-card__img" src="../assets/images/portfolio-preview.jpg" alt="Harshvardhan 3D Portfolio website preview" loading="lazy">
+        </div>
         <div class="proj-card__body">
-          <h2 class="proj-card__title">Portfolio v1 — Minecraft Ed.</h2>
-          <p class="proj-card__desc">Runtime pixel textures via Canvas, whack-a-creeper game, five switchable themes — zero build tools.</p>
+          <h2 class="proj-card__title">Portfolio — 3D &amp; Interactive Ed.</h2>
+          <p class="proj-card__desc">Interactive 3D character portfolio featuring music selector, resume view, and smooth micro-interactions.</p>
           <div class="proj-card__tags">
             <span class="tag"><svg class="icon" style="width:11px;height:11px;color:#F7DF1E;margin-right:3px;"><use href="#icon-javascript"/></svg>Vanilla JS</span>
-            <span class="tag">Canvas API</span>
+            <span class="tag">3D UI</span>
             <span class="tag"><svg class="icon" style="width:11px;height:11px;color:#1572B6;margin-right:3px;"><use href="#icon-css"/></svg>CSS</span>
           </div>
         </div>
@@ -110,14 +141,16 @@
           <a href="https://haarshuu.vercel.app/" target="_blank" rel="noopener" class="proj-card__link">
             <svg class="icon icon--sm"><use href="#icon-external"/></svg> Live
           </a>
-          <button class="preview-btn" onclick="window.openPreview('https://haarshuu.vercel.app/','haarshuu.vercel.app')" type="button">
+          <button class="preview-btn" onclick="window.openPreview('https://haarshuu.vercel.app/','haarshuu.vercel.app','../assets/images/portfolio-preview.jpg')" type="button">
             <svg class="icon" style="width:11px;height:11px;"><use href="#icon-eye"/></svg> Preview
           </button>
         </div>
       </article>
 
-      <article class="proj-card reveal" data-delay="3" data-cat="fullstack">
-        <div class="proj-card__thumb" style="background:linear-gradient(135deg,#050a1a,#0a1a40);">🏥</div>
+      <article class="proj-card reveal" data-delay="4" data-cat="fullstack">
+        <div class="proj-card__thumb" style="background:linear-gradient(135deg,#050a1a,#0a1a40);">
+          <img class="proj-card__img" src="../assets/images/baari-preview.jpg" alt="Baari OPD Queue System preview" loading="lazy">
+        </div>
         <div class="proj-card__body">
           <h2 class="proj-card__title">Baari — OPD Queue System</h2>
           <p class="proj-card__desc">FastAPI + SQLite + vanilla JS. Voice kiosk, live queue tracker, staff board, Chart.js crowd simulator.</p>
@@ -129,6 +162,9 @@
         </div>
         <div class="proj-card__links">
           <span class="proj-card__link" style="color:var(--c-mute2);pointer-events:none;cursor:default;">In development</span>
+          <button class="preview-btn" onclick="window.openPreview('','baari · opd queue system','../assets/images/baari-preview.jpg')" type="button">
+            <svg class="icon" style="width:11px;height:11px;"><use href="#icon-eye"/></svg> Preview
+          </button>
         </div>
       </article>
 

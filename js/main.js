@@ -109,7 +109,7 @@ const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 })();
 
-// ── Card tilt (3-D perspective tilt on hover) ─────────────────────────
+// ── Card tilt (3-D perspective tilt + specular glare on hover) ────────
 (function () {
   if (RM) return;
 
@@ -119,23 +119,62 @@ const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const cy   = rect.top  + rect.height / 2;
     const dx   = (e.clientX - cx) / (rect.width  / 2);
     const dy   = (e.clientY - cy) / (rect.height / 2);
-    const rotX = -dy * 6;
-    const rotY =  dx * 6;
-    card.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(4px)`;
-    // inner glow follows mouse
-    const pct = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
-    const py  = ((e.clientY - rect.top)  / rect.height * 100).toFixed(1);
-    card.style.background = `radial-gradient(circle at ${pct}% ${py}%, rgba(180,169,255,.08), var(--glass-bg) 60%)`;
+    const rotX = (-dy * 6).toFixed(2);
+    const rotY = ( dx * 6).toFixed(2);
+    card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(8px)`;
+    const pct = ((e.clientX - rect.left) / rect.width  * 100).toFixed(1) + "%";
+    const py  = ((e.clientY - rect.top)  / rect.height * 100).toFixed(1) + "%";
+    card.style.setProperty("--mx", pct);
+    card.style.setProperty("--my", py);
+    card.classList.add("is-tilting");
   }
 
   function resetTilt(card) {
     card.style.transform = "";
-    card.style.background = "";
+    card.classList.remove("is-tilting");
   }
 
-  document.querySelectorAll(".proj-card, .card").forEach((card) => {
+  document.querySelectorAll(".proj-card, .card, .game-card").forEach((card) => {
     card.addEventListener("mousemove",  (e) => applyTilt(card, e));
     card.addEventListener("mouseleave", ()  => resetTilt(card));
+  });
+})();
+
+// ── Interactive 3D Steve character ───────────────────────────────────
+(function () {
+  const steveWrap = document.getElementById("mc-steve");
+  const hero = document.querySelector(".hero");
+  if (!steveWrap || !hero) return;
+
+  if (!RM) {
+    hero.addEventListener("pointermove", (e) => {
+      const rect = steveWrap.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top  + rect.height / 2;
+      const ry = Math.max(-28, Math.min(28, ((e.clientX - cx) / 280) * 24));
+      const rx = Math.max(-12, Math.min(12, ((cy - e.clientY) / 280) * 10));
+      steveWrap.style.setProperty("--steve-ry", ry.toFixed(1) + "deg");
+      steveWrap.style.setProperty("--steve-rx", rx.toFixed(1) + "deg");
+    });
+
+    hero.addEventListener("pointerleave", () => {
+      steveWrap.style.setProperty("--steve-ry", "0deg");
+      steveWrap.style.setProperty("--steve-rx", "0deg");
+    });
+  }
+
+  steveWrap.addEventListener("click", () => {
+    steveWrap.classList.remove("is-jumping");
+    void steveWrap.offsetWidth; // restart animation
+    steveWrap.classList.add("is-jumping");
+    if (window._h) {
+      const c = window._h.ctr(steveWrap);
+      window._h.burst(c[0], c[1] - 20, ["#7ef542", "#ffe14d", "#3ab9d7", "#fff"], 22);
+      window._h.beep(520, 0.08, "square");
+      setTimeout(() => window._h.beep(780, 0.1, "square"), 75);
+      window._h.ach("steve", "Blocky Buddy", "Steve jumped! Keep exploring.");
+    }
+    setTimeout(() => steveWrap.classList.remove("is-jumping"), 700);
   });
 })();
 

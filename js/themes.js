@@ -189,12 +189,14 @@
 
   /* ── Section achievements ─────────────────────────────────── */
   var ACHS={
-    about:   ["Meet the Player","Advancement made: reading the lore"],
-    projects:["Inventory Check","Real projects found"],
-    skills:  ["Skill Tree","Abilities unlocked"],
-    code:    ["Compiling...","Your code window is ready"],
-    games:   ["Game Room","Pick a game. Set a high score."],
-    contact: ["Social Network","Say hi to the player"],
+    about:      ["Meet the Player","Advancement made: reading the lore"],
+    skills:     ["Skill Tree","Abilities unlocked"],
+    opensource: ["Open Source","Original contributions verified"],
+    projects:   ["Inventory Check","Real projects found"],
+    education:  ["Scholar","Education & achievements unlocked"],
+    code:       ["Compiling...","Your code window is ready"],
+    games:      ["Game Room","Pick a game. Set a high score."],
+    contact:    ["Social Network","Say hi to the player"],
   };
   var secObs=new IntersectionObserver(function(entries){
     entries.forEach(function(e){
