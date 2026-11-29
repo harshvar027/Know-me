@@ -67,6 +67,7 @@
   mask-composite: exclude;
   opacity: 0;
   transition: opacity var(--t-mid);
+  pointer-events: none;
 }
 .card:hover::before { opacity: 1; }
 .card:hover {

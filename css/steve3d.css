@@ -809,6 +809,8 @@ body[data-theme="minecraft"] .hero__scroll {
 }
 
 .contrib-card__link {
+  position: relative;
+  z-index: 5;
   display: inline-flex;
   align-items: center;
   gap: 6px;
