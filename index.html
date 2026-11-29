@@ -18,7 +18,7 @@
   <!-- Styles -->
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/nav.css?v=3">
+  <link rel="stylesheet" href="css/nav.css?v=4">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/themes.css?v=3">
@@ -75,7 +75,18 @@
 
 <!-- ── NAV ──────────────────────────────────────────────────────── -->
 <nav class="nav" aria-label="Main navigation">
-  <a href="#top" class="nav__logo">hsh<span>.</span>dev</a>
+  <div class="nav__brand">
+    <div class="nav__avatar-wrap">
+      <button type="button" class="nav__avatar" aria-label="View photo of Harshvardhan" aria-expanded="false">
+        <img src="assets/images/harsh-avatar.jpg" alt="Harshvardhan Singh Shekhawat" class="nav__avatar-img">
+      </button>
+      <div class="nav__avatar-zoom" aria-hidden="true">
+        <img src="assets/images/harsh-avatar.jpg" alt="" class="nav__avatar-zoom-img">
+        <span class="nav__avatar-caption">Harshvardhan</span>
+      </div>
+    </div>
+    <a href="#top" class="nav__logo">hsh<span>.</span>dev</a>
+  </div>
   <ul class="nav__links" role="list">
     <li><a href="#about"        class="nav__link">About</a></li>
     <li><a href="#skills"       class="nav__link">Skills</a></li>
@@ -1021,7 +1032,7 @@
 <!-- Scripts -->
 <script src="js/themes.js"></script>
 <script src="js/preview.js?v=2"></script>
-<script src="js/main.js"              defer></script>
+<script src="js/main.js?v=2"          defer></script>
 <script src="js/typewriter.js"        defer></script>
 <script src="js/codewin.js"           defer></script>
 <script src="js/games.js?v=2"             defer></script>

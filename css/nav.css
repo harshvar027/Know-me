@@ -31,6 +31,188 @@
   pointer-events: none;
 }
 
+/* ── Brand (Avatar + Logo) ── */
+.nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.nav__avatar-wrap {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.nav__avatar {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  display: block;
+  position: relative;
+  z-index: 2;
+  background: #14161f;
+  border: 2px solid var(--c-acc);
+  box-shadow: 0 0 12px rgba(180, 169, 255, 0.3);
+  transition: transform 0.25s var(--ease-spring), border-color 0.2s, box-shadow 0.2s;
+}
+
+.nav__avatar:focus-visible {
+  outline: 2px dashed var(--c-acc);
+  outline-offset: 3px;
+}
+
+.nav__avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 48% 41%;
+  transform: scale(2.35);
+  transform-origin: 48% 41%;
+  display: block;
+  image-rendering: auto;
+}
+
+/* Expanding overlay: starts as face circle, zooms out to show full 3:4 image, then closes back */
+.nav__avatar-zoom {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 150;
+  background: #0b0d14;
+  border: 2px solid var(--c-acc);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  transition:
+    width         0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    height        0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow    0.42s ease,
+    opacity       0.18s ease 0.24s;
+}
+
+.nav__avatar-zoom-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 48% 41%;
+  transform: scale(2.35);
+  transform-origin: 48% 41%;
+  display: block;
+  image-rendering: auto;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav__avatar-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px 12px 10px;
+  background: linear-gradient(to top, rgba(4, 6, 12, 0.92), rgba(4, 6, 12, 0));
+  color: #fff;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.25s ease;
+}
+
+.nav__avatar-wrap:hover .nav__avatar-zoom,
+.nav__avatar-wrap.is-open .nav__avatar-zoom {
+  width: 240px;
+  height: 320px;
+  border-radius: 14px;
+  opacity: 1;
+  pointer-events: auto;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.72), 0 0 24px rgba(180, 169, 255, 0.25);
+  transition:
+    width         0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    height        0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow    0.45s ease,
+    opacity       0.12s ease 0s;
+}
+
+.nav__avatar-wrap:hover .nav__avatar-zoom-img,
+.nav__avatar-wrap.is-open .nav__avatar-zoom-img {
+  transform: scale(1);
+}
+
+.nav__avatar-wrap:hover .nav__avatar-caption,
+.nav__avatar-wrap.is-open .nav__avatar-caption {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.25s ease 0.16s, transform 0.25s ease 0.16s;
+}
+
+/* Minecraft theme avatar styling */
+body:not([data-theme]) .nav__avatar,
+body[data-theme="minecraft"] .nav__avatar {
+  border: 2px solid #7ef542;
+  box-shadow: 0 0 0 2px #000, 0 0 12px rgba(126, 245, 66, 0.4);
+}
+body:not([data-theme]) .nav__avatar-zoom,
+body[data-theme="minecraft"] .nav__avatar-zoom {
+  border: 3px solid #7ef542;
+  box-shadow: 0 0 0 3px #000;
+}
+body:not([data-theme]) .nav__avatar-wrap:hover .nav__avatar-zoom,
+body:not([data-theme]) .nav__avatar-wrap.is-open .nav__avatar-zoom,
+body[data-theme="minecraft"] .nav__avatar-wrap:hover .nav__avatar-zoom,
+body[data-theme="minecraft"] .nav__avatar-wrap.is-open .nav__avatar-zoom {
+  border-radius: 4px;
+  box-shadow: 0 0 0 3px #000, 0 20px 44px rgba(0, 0, 0, 0.8), 0 0 24px rgba(126, 245, 66, 0.35);
+}
+body:not([data-theme]) .nav__avatar-caption,
+body[data-theme="minecraft"] .nav__avatar-caption {
+  font-family: var(--px);
+  font-size: 8px;
+  color: #ffe14d;
+  text-shadow: 1px 1px #000;
+}
+
+/* Terminal theme avatar styling */
+body[data-theme="terminal"] .nav__avatar {
+  border: 2px solid #39ff14;
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.45);
+  background: #020b05;
+}
+body[data-theme="terminal"] .nav__avatar-zoom {
+  border: 1px solid #39ff14;
+  background: #020b05;
+}
+body[data-theme="terminal"] .nav__avatar-wrap:hover .nav__avatar-zoom,
+body[data-theme="terminal"] .nav__avatar-wrap.is-open .nav__avatar-zoom {
+  border-radius: 2px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.88), 0 0 24px rgba(57, 255, 20, 0.35);
+}
+body[data-theme="terminal"] .nav__avatar-caption {
+  color: #39ff14;
+  text-shadow: 0 0 8px rgba(57, 255, 20, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__avatar-zoom,
+  .nav__avatar-zoom-img,
+  .nav__avatar-caption {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
 /* ── Logo ── */
 .nav__logo {
   font-family: var(--f-mono);

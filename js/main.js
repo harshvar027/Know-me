@@ -70,6 +70,32 @@ const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
       })
     );
   }
+
+  // Avatar zoom-out toggle for touch & keyboard users (desktop uses :hover)
+  const avatarWrap = document.querySelector(".nav__avatar-wrap");
+  const avatarBtn  = document.querySelector(".nav__avatar");
+  if (avatarWrap && avatarBtn) {
+    let lastPointerType = "mouse";
+    avatarBtn.addEventListener("pointerdown", (e) => {
+      lastPointerType = e.pointerType || "mouse";
+    });
+    function setAvatarOpen(open) {
+      avatarWrap.classList.toggle("is-open", open);
+      avatarBtn.setAttribute("aria-expanded", String(open));
+    }
+    avatarBtn.addEventListener("click", (e) => {
+      const isKeyboard = e.detail === 0;
+      if (lastPointerType === "touch" || isKeyboard || matchMedia("(hover: none)").matches) {
+        setAvatarOpen(!avatarWrap.classList.contains("is-open"));
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!avatarWrap.contains(e.target)) setAvatarOpen(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setAvatarOpen(false);
+    });
+  }
 })();
 
 // ── Active nav link on scroll ─────────────────────────────────────────
